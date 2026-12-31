@@ -730,6 +730,33 @@ footer{background:var(--midnight);padding:52px}
 .pt-note{font-size:14px;font-weight:300;color:var(--text-secondary);text-align:center;margin-top:18px}
 .pt-note a{color:var(--sage)}
 @media (max-width:600px){.pt th,.pt td{padding-left:8px;padding-right:8px}.pt td{font-size:13px}.pt td+td{white-space:normal;font-size:12px}}
+/* ===== Works with, beside the pricing table — 2026-12-31 ===== */
+.pt-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:44px;align-items:start}
+.pt-layout .pt-wrap{max-width:none;margin:0}
+.pt-side{position:sticky;top:96px;background:var(--air);border:1px solid var(--mist);border-radius:14px;padding:22px 20px}
+.pt-side-h{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
+.pt-side-p{font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.55;margin:6px 0 12px}
+.pt-reel{height:440px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent)}
+.pt-reel-track{animation:pt-up 45s linear infinite}
+.pt-reel:hover .pt-reel-track{animation-play-state:paused}
+.pt-reel ul{list-style:none;margin:0;padding:0}
+.pt-reel li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14px;font-weight:400;color:var(--midnight)}
+.pt-reel img{width:28px;height:28px;object-fit:contain;border-radius:7px;background:var(--white);flex-shrink:0}
+@keyframes pt-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes pt-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:900px){
+  .pt-layout{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pt-side{position:static;min-width:0;overflow:hidden}
+  .pt-reel{height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+  .pt-reel-track{display:flex;width:max-content;animation-name:pt-left}
+  .pt-reel ul{display:flex;gap:22px;padding-right:22px}
+  .pt-reel li{padding:4px 0;white-space:nowrap}
+}
+@media (prefers-reduced-motion: reduce){
+  .pt-reel-track{animation:none}
+  .pt-reel ul[aria-hidden]{display:none}
+  .pt-reel{height:auto;-webkit-mask-image:none;mask-image:none;overflow:auto}
+}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1420,29 +1447,83 @@ footer{background:var(--midnight);padding:52px}
   </div>
   <section class="s-white">
     <div class="s-in">
-      <div class="pt-wrap">
-        <table class="pt">
-          <thead>
-            <tr><th scope="col">What you get</th><th scope="col">Businesses</th><th scope="col">Resale shops</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Pulse: your numbers, goals and what changed</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Ask Opal anything about your business</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Connections to your bank, accounting, payments and spreadsheets</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Financials: profit and loss, cash and expenses</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Goals and forecasts</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Scenario planning</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Your whole team, each person with the right access</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-            <tr><td>Market Insights: your market, competitors and trends</td><td class="pro">Included with Pro</td><td class="yes">Included</td></tr>
-            <tr><td>Sales, marketing, operations and reputation</td><td class="yes">Included</td><td class="no" aria-label="Not included">&mdash;</td></tr>
-            <tr><td>Opal Crew: AI agents that work for you</td><td class="soon">Coming soon with Pro</td><td class="no" aria-label="Not included">&mdash;</td></tr>
-            <tr><td>Cross-listing to eBay, Poshmark, Depop, Vinted and Whatnot</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
-            <tr><td>Automatic delisting when an item sells</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
-            <tr><td>Listings written from your photos</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
-            <tr><td>Inventory, sales and profit after fees</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
-            <tr><td>Scout: buy or pass while you source</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
-          </tbody>
-        </table>
+      <div class="pt-layout">
+        <div class="pt-wrap">
+          <table class="pt">
+            <thead>
+              <tr><th scope="col">What you get</th><th scope="col">Businesses</th><th scope="col">Resale shops</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pulse: your numbers, goals and what changed</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+              <tr><td>Ask Opal anything about your business</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+              <tr><td>Connections to your bank, accounting, payments and spreadsheets</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+              <tr><td>Financials: profit and loss, cash and expenses</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+              <tr><td>Goals and forecasts</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+              <tr><td>Scenario planning</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+              <tr><td>Your whole team, each person with the right access</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+              <tr><td>Market Insights: your market, competitors and trends</td><td class="pro">Included with Pro</td><td class="yes">Included</td></tr>
+              <tr><td>Sales, marketing, operations and reputation</td><td class="yes">Included</td><td class="no" aria-label="Not included">&mdash;</td></tr>
+              <tr><td>Opal Crew: AI agents that work for you</td><td class="soon">Coming soon with Pro</td><td class="no" aria-label="Not included">&mdash;</td></tr>
+              <tr><td>Cross-listing across multiple marketplaces</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+              <tr><td>Automatic delisting</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+              <tr><td>Listings written from your photos</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+              <tr><td>Inventory, sales and profit after fees</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+              <tr><td>Scout: buy or pass while you source</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="pt-side" aria-label="Works with">
+          <div class="pt-side-h">Works with</div>
+          <p class="pt-side-p">Opal connects to the tools and shops you already use.</p>
+          <div class="pt-reel">
+            <div class="pt-reel-track">
+            <ul>
+              <li><img src="/logos/quickbooks.png" alt="" width="28" height="28" loading="lazy"><span>QuickBooks</span></li>
+              <li><img src="/logos/ebay.svg" alt="" width="28" height="28" loading="lazy"><span>eBay</span></li>
+              <li><img src="/logos/stripe.png" alt="" width="28" height="28" loading="lazy"><span>Stripe</span></li>
+              <li><img src="/logos/poshmark.png" alt="" width="28" height="28" loading="lazy"><span>Poshmark</span></li>
+              <li><img src="/logos/hubspot.png" alt="" width="28" height="28" loading="lazy"><span>HubSpot</span></li>
+              <li><img src="/logos/depop.png" alt="" width="28" height="28" loading="lazy"><span>Depop</span></li>
+              <li><img src="/logos/shopify.png" alt="" width="28" height="28" loading="lazy"><span>Shopify</span></li>
+              <li><img src="/logos/vinted.png" alt="" width="28" height="28" loading="lazy"><span>Vinted</span></li>
+              <li><img src="/logos/googlesheets.svg" alt="" width="28" height="28" loading="lazy"><span>Google Sheets</span></li>
+              <li><img src="/logos/whatnot.png" alt="" width="28" height="28" loading="lazy"><span>Whatnot</span></li>
+              <li><img src="/logos/mailchimp.png" alt="" width="28" height="28" loading="lazy"><span>Mailchimp</span></li>
+              <li><img src="/logos/etsy.png" alt="" width="28" height="28" loading="lazy"><span>Etsy</span></li>
+              <li><img src="/logos/klaviyo.png" alt="" width="28" height="28" loading="lazy"><span>Klaviyo</span></li>
+              <li><img src="/logos/mercari.png" alt="" width="28" height="28" loading="lazy"><span>Mercari</span></li>
+              <li><img src="/logos/zoho.png" alt="" width="28" height="28" loading="lazy"><span>Zoho</span></li>
+              <li><img src="/logos/grailed.png" alt="" width="28" height="28" loading="lazy"><span>Grailed</span></li>
+              <li><img src="/logos/googleanalytics.svg" alt="" width="28" height="28" loading="lazy"><span>Google Analytics</span></li>
+              <li><img src="/logos/tiktok.svg" alt="" width="28" height="28" loading="lazy"><span>TikTok Shop</span></li>
+              <li><img src="/logos/linkedin.png" alt="" width="28" height="28" loading="lazy"><span>LinkedIn</span></li>
+              <li><img src="/logos/bank.svg" alt="" width="28" height="28" loading="lazy"><span>Your bank and cards</span></li>
+            </ul>
+            <ul aria-hidden="true">
+              <li><img src="/logos/quickbooks.png" alt="" width="28" height="28" loading="lazy"><span>QuickBooks</span></li>
+              <li><img src="/logos/ebay.svg" alt="" width="28" height="28" loading="lazy"><span>eBay</span></li>
+              <li><img src="/logos/stripe.png" alt="" width="28" height="28" loading="lazy"><span>Stripe</span></li>
+              <li><img src="/logos/poshmark.png" alt="" width="28" height="28" loading="lazy"><span>Poshmark</span></li>
+              <li><img src="/logos/hubspot.png" alt="" width="28" height="28" loading="lazy"><span>HubSpot</span></li>
+              <li><img src="/logos/depop.png" alt="" width="28" height="28" loading="lazy"><span>Depop</span></li>
+              <li><img src="/logos/shopify.png" alt="" width="28" height="28" loading="lazy"><span>Shopify</span></li>
+              <li><img src="/logos/vinted.png" alt="" width="28" height="28" loading="lazy"><span>Vinted</span></li>
+              <li><img src="/logos/googlesheets.svg" alt="" width="28" height="28" loading="lazy"><span>Google Sheets</span></li>
+              <li><img src="/logos/whatnot.png" alt="" width="28" height="28" loading="lazy"><span>Whatnot</span></li>
+              <li><img src="/logos/mailchimp.png" alt="" width="28" height="28" loading="lazy"><span>Mailchimp</span></li>
+              <li><img src="/logos/etsy.png" alt="" width="28" height="28" loading="lazy"><span>Etsy</span></li>
+              <li><img src="/logos/klaviyo.png" alt="" width="28" height="28" loading="lazy"><span>Klaviyo</span></li>
+              <li><img src="/logos/mercari.png" alt="" width="28" height="28" loading="lazy"><span>Mercari</span></li>
+              <li><img src="/logos/zoho.png" alt="" width="28" height="28" loading="lazy"><span>Zoho</span></li>
+              <li><img src="/logos/grailed.png" alt="" width="28" height="28" loading="lazy"><span>Grailed</span></li>
+              <li><img src="/logos/googleanalytics.svg" alt="" width="28" height="28" loading="lazy"><span>Google Analytics</span></li>
+              <li><img src="/logos/tiktok.svg" alt="" width="28" height="28" loading="lazy"><span>TikTok Shop</span></li>
+              <li><img src="/logos/linkedin.png" alt="" width="28" height="28" loading="lazy"><span>LinkedIn</span></li>
+              <li><img src="/logos/bank.svg" alt="" width="28" height="28" loading="lazy"><span>Your bank and cards</span></li>
+            </ul>
+            </div>
+          </div>
+        </aside>
       </div>
       <div class="pt-cta"><a href="https://app.myopal.io/register" class="btn-hero-p">Start your 14-day free trial</a></div>
       <p class="pt-note">Healthcare practices and rental homes are opening soon. <a href="mailto:morganne@myopal.io?subject=Opal">Talk to us</a>.</p>
