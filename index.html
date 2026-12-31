@@ -719,7 +719,7 @@ footer{background:var(--midnight);padding:52px}
 /* ===== Pricing page — 2026-12-31 ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .page-header p.pt-assure{font-size:13px;color:var(--text-muted);margin:14px auto 0}
-.pt-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;align-items:start}
+.pt-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;align-items:start;scroll-margin-top:84px}
 .pt-wrap{min-width:0}
 .pt{width:100%;border-collapse:collapse;font-family:'DM Sans',sans-serif}
 .pt thead th{position:sticky;top:67px;z-index:2;background:var(--white);font-size:14px;font-weight:500;color:var(--midnight);text-align:center;padding:14px 12px;border-bottom:1px solid var(--midnight);vertical-align:bottom}
@@ -741,18 +741,39 @@ footer{background:var(--midnight);padding:52px}
 .pt-side{position:sticky;top:91px;background:var(--air);border:1px solid var(--mist);border-radius:14px;padding:22px 20px;min-width:0}
 .pt-side-h{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
 .pt-side-p{font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.55;margin:6px 0 16px}
-.pt-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
-.pt-logos li{display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;color:var(--midnight)}
+.pt-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+.pt-logos li{display:flex;align-items:center;gap:10px;min-width:0;font-size:13.5px;color:var(--midnight)}
 .pt-logos span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pt-logos img{width:24px;height:24px;object-fit:contain;border-radius:6px;background:var(--white);flex-shrink:0}
 .pt-more{display:inline-block;margin-top:18px;font-size:13px;color:var(--sage);text-decoration:none;cursor:pointer}
 .pt-more:hover{text-decoration:underline}
+.pc-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:880px;margin:4px auto 0}
+.pc-choice{font-family:'DM Sans',sans-serif;text-align:left;background:var(--white);border:1px solid var(--mist);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pc-choice b{display:block;font-size:14px;font-weight:500;color:var(--midnight)}
+.pc-choice span{display:block;font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px}
+.pc-choice:hover{border-color:var(--sage)}
+.pc-choice.on{border-color:var(--midnight);box-shadow:inset 0 0 0 1px var(--midnight)}
+.pc-all{margin-top:16px;background:none;border:0;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--sage);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pc-all.on{color:var(--midnight);text-decoration:none;font-weight:500}
+.pc-panel[hidden],.pt-logos[hidden]{display:none}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.pc-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--midnight);line-height:1.15}
+.pc-name .pt-tag{vertical-align:middle;margin:0 0 0 8px;font-family:'DM Sans',sans-serif}
+.pc-price{font-size:14px;font-weight:500;color:var(--sage);margin-top:4px}
+.pc-lead{font-size:15px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin:22px 0 16px}
+.pc-coming{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.pc-coming li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:300;color:var(--midnight);line-height:1.45}
+.pc-coming li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sage);margin-top:7px;flex-shrink:0}
+.pt-cta{text-align:center;margin-top:34px}
+.pt.pt-2 td+td{width:20%}
+.pt.pt-1 td+td{width:28%}
 .pt-note{font-size:14px;font-weight:300;color:var(--text-secondary);text-align:center;margin-top:40px}
 .pt-note a{color:var(--sage)}
 @media (max-width:900px){
   .pt-layout{grid-template-columns:minmax(0,1fr);gap:32px}
   .pt-side{position:static}
   .pt-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pc-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pt thead th{top:57px}
 }
 @media (max-width:600px){
@@ -763,6 +784,9 @@ footer{background:var(--midnight);padding:52px}
   .pt-price{font-size:11px;white-space:normal}
   .pt-tag{font-size:9.5px;padding:1px 6px}
   .pt-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc-name{font-size:25px}
+  .pc-coming{grid-template-columns:1fr}
+  .pc-choice{padding:12px}
 }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -1449,15 +1473,21 @@ footer{background:var(--midnight);padding:52px}
 <div class="page" id="page-pricing">
   <div class="page-header">
     <div class="ey">Pricing</div>
-    <h1>What's <em>included.</em></h1>
-    <p>Every plan starts with a 14-day free trial. You'll see your monthly price during setup, based on what you run and the plan you pick.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="https://app.myopal.io/register" class="btn-hero-p">Start your 14-day free trial</a></div>
-    <p class="pt-assure">Cancel anytime &middot; Setup takes about 15 minutes</p>
+    <h1>What kind of business <em>do you run?</em></h1>
+    <p>Pick one to see what's included and where pricing starts. Every plan starts with a 14-day free trial.</p>
+    <div class="pc-choices" role="group" aria-label="What kind of business do you run?">
+      <button type="button" class="pc-choice" data-for="business" aria-pressed="false"><b>Service or product business</b><span>Cleaning, agencies, restaurants and more</span></button>
+      <button type="button" class="pc-choice" data-for="healthcare" aria-pressed="false"><b>Healthcare practice</b><span>Therapy practices and clinics</span></button>
+      <button type="button" class="pc-choice" data-for="reseller" aria-pressed="false"><b>Reseller</b><span>Clothing, sneakers, collectibles</span></button>
+      <button type="button" class="pc-choice" data-for="rentals" aria-pressed="false"><b>Rental properties</b><span>Short- and long-term rentals</span></button>
+    </div>
+    <button type="button" class="pc-all" data-for="all" aria-pressed="true">Compare all</button>
   </div>
   <section class="s-white">
     <div class="s-in">
       <div class="pt-layout">
         <div class="pt-wrap">
+          <div class="pc-panel" data-panel="all">
           <table class="pt">
             <thead>
               <tr>
@@ -1495,11 +1525,98 @@ footer{background:var(--midnight);padding:52px}
             </tbody>
           </table>
           <p class="pt-legend"><span><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg> Included</span><span><span class="pt-pro">Pro</span> Included with the Pro plan</span></p>
+          <div class="pt-cta"><a class="btn-hero-p" href="https://app.myopal.io/register">Start your 14-day free trial</a></div>
+          </div>
+          <div class="pc-panel" data-panel="business" hidden>
+          <div class="pc-top">
+            <div><div class="pc-name">Opal for your business</div><div class="pc-price">From $600/mo</div></div>
+            <a class="btn-hero-p" href="https://app.myopal.io/register">Start your 14-day free trial</a>
+          </div>
+          <table class="pt pt-2">
+            <thead><tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col">Starter</th><th scope="col">Pro</th></tr></thead>
+            <tbody>
+              <tr><td>Pulse: your numbers, goals and what changed</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Ask Opal anything about your business</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Connections to your bank, accounting, payments and spreadsheets</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Financials: profit and loss, cash and expenses</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Goals and forecasts</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Scenario planning</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Your whole team, each person with the right access</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Sales, marketing, operations and reputation</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Market Insights: your market, competitors and trends</td><td><span class="pt-dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Opal Crew: AI agents that work for you</td><td><span class="pt-dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><span class="pt-soon">Coming soon</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="pc-panel" data-panel="healthcare" hidden>
+          <div class="pc-top">
+            <div><div class="pc-name">Opal for healthcare practices <span class="pt-tag">Opening soon</span></div><div class="pc-price">From $600/mo</div></div>
+            <a class="btn-hero-p" href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20Practices">Talk to us</a>
+          </div>
+          <table class="pt pt-2">
+            <thead><tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col">Starter</th><th scope="col">Pro</th></tr></thead>
+            <tbody>
+              <tr><td>Pulse: your numbers, goals and what changed</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Ask Opal anything about your business</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Connections to your bank, accounting, payments and spreadsheets</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Financials: profit and loss, cash and expenses</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Goals and forecasts</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Scenario planning</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Your whole team, each person with the right access</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Practice health score</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>New patients, revenue cycle and payer insights</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Locations and providers in one view</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Office TV screens</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Market Insights: your market, competitors and trends</td><td><span class="pt-dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Payer contract insights</td><td><span class="pt-dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Opal Crew: AI agents that work for you</td><td><span class="pt-dash" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td><span class="pt-soon">Coming soon</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="pc-panel" data-panel="reseller" hidden>
+          <div class="pc-top">
+            <div><div class="pc-name">Opal for resellers</div><div class="pc-price">$79/mo &middot; one plan, with everything below</div></div>
+            <a class="btn-hero-p" href="https://app.myopal.io/register">Start your 14-day free trial</a>
+          </div>
+          <table class="pt pt-1">
+            <thead><tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col">Reseller plan</th></tr></thead>
+            <tbody>
+              <tr><td>Pulse: your numbers, goals and what changed</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Ask Opal anything about your business</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Connections to your bank, accounting, payments and spreadsheets</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Financials: profit and loss, cash and expenses</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Goals and forecasts</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Scenario planning</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Your whole team, each person with the right access</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Market Insights: trends, brands and drops</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Cross-listing across multiple marketplaces</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Automatic delisting</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Listings written from your photos</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Inventory, sales and profit after fees</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><td>Scout: buy or pass while you source</td><td><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg><span class="sr-only">Included</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="pc-panel" data-panel="rentals" hidden>
+          <div class="pc-top">
+            <div><div class="pc-name">Opal for rental properties <span class="pt-tag">Opening soon</span></div><div class="pc-price">Pricing coming soon</div></div>
+            <a class="btn-hero-p" href="mailto:morganne@myopal.io?subject=Opal%20for%20Rentals">Talk to us</a>
+          </div>
+            <p class="pc-lead">For owners who manage their own short- and long-term rentals. What's coming:</p>
+            <ul class="pc-coming">
+              <li>Guest and tenant messages</li>
+              <li>Pricing and calendar</li>
+              <li>Cleaning and repairs</li>
+              <li>Rent, leases and renewals</li>
+              <li>Direct bookings with card and bank payments</li>
+              <li>Posts and videos to market your homes</li>
+            </ul>
+          </div>
         </div>
         <aside class="pt-side" aria-label="Works with">
           <div class="pt-side-h">Works with</div>
           <p class="pt-side-p">Opal connects to the tools and shops you already use.</p>
-          <ul class="pt-logos">
+          <ul class="pt-logos" data-logos="all">
             <li><img src="/logos/quickbooks.png" alt="" width="24" height="24"><span>QuickBooks</span></li>
             <li><img src="/logos/ebay.svg" alt="" width="24" height="24"><span>eBay</span></li>
             <li><img src="/logos/stripe.png" alt="" width="24" height="24"><span>Stripe</span></li>
@@ -1510,13 +1627,35 @@ footer{background:var(--midnight);padding:52px}
             <li><img src="/logos/vinted.png" alt="" width="24" height="24"><span>Vinted</span></li>
             <li><img src="/logos/mailchimp.png" alt="" width="24" height="24"><span>Mailchimp</span></li>
             <li><img src="/logos/whatnot.png" alt="" width="24" height="24"><span>Whatnot</span></li>
+          </ul>
+          <ul class="pt-logos" data-logos="biz" hidden>
+            <li><img src="/logos/quickbooks.png" alt="" width="24" height="24"><span>QuickBooks</span></li>
+            <li><img src="/logos/stripe.png" alt="" width="24" height="24"><span>Stripe</span></li>
+            <li><img src="/logos/hubspot.png" alt="" width="24" height="24"><span>HubSpot</span></li>
+            <li><img src="/logos/shopify.png" alt="" width="24" height="24"><span>Shopify</span></li>
+            <li><img src="/logos/googlesheets.svg" alt="" width="24" height="24"><span>Google Sheets</span></li>
+            <li><img src="/logos/googleanalytics.svg" alt="" width="24" height="24"><span>Google Analytics</span></li>
+            <li><img src="/logos/mailchimp.png" alt="" width="24" height="24"><span>Mailchimp</span></li>
             <li><img src="/logos/klaviyo.png" alt="" width="24" height="24"><span>Klaviyo</span></li>
+            <li><img src="/logos/zoho.png" alt="" width="24" height="24"><span>Zoho</span></li>
+            <li><img src="/logos/bank.svg" alt="" width="24" height="24"><span>Your bank and cards</span></li>
+          </ul>
+          <ul class="pt-logos" data-logos="resale" hidden>
+            <li><img src="/logos/ebay.svg" alt="" width="24" height="24"><span>eBay</span></li>
+            <li><img src="/logos/poshmark.png" alt="" width="24" height="24"><span>Poshmark</span></li>
+            <li><img src="/logos/depop.png" alt="" width="24" height="24"><span>Depop</span></li>
+            <li><img src="/logos/vinted.png" alt="" width="24" height="24"><span>Vinted</span></li>
+            <li><img src="/logos/whatnot.png" alt="" width="24" height="24"><span>Whatnot</span></li>
             <li><img src="/logos/etsy.png" alt="" width="24" height="24"><span>Etsy</span></li>
+            <li><img src="/logos/mercari.png" alt="" width="24" height="24"><span>Mercari</span></li>
+            <li><img src="/logos/grailed.png" alt="" width="24" height="24"><span>Grailed</span></li>
+            <li><img src="/logos/tiktok.svg" alt="" width="24" height="24"><span>TikTok Shop</span></li>
+            <li><img src="/logos/bank.svg" alt="" width="24" height="24"><span>Your bank and cards</span></li>
           </ul>
           <a class="pt-more" href="/integrations" onclick="event.preventDefault();goTo('integrations')">See all connections &rarr;</a>
         </aside>
       </div>
-      <p class="pt-note">Healthcare practices are opening soon, and rental homes are on the way. <a href="mailto:morganne@myopal.io?subject=Opal">Talk to us</a> to join early.</p>
+      <p class="pt-note">Questions about what fits your business? <a href="mailto:morganne@myopal.io?subject=Opal">Talk to us</a>.</p>
     </div>
   </section>
   <section class="s-chalk">
@@ -1929,6 +2068,34 @@ runReveals(document.getElementById('page-home'));
       io.observe(el);
     });
   }
+})();
+</script>
+<script id="pc-js">
+(function(){
+  var root = document.getElementById('page-pricing');
+  if (!root) return;
+  var btns = [].slice.call(root.querySelectorAll('[data-for]'));
+  var panels = [].slice.call(root.querySelectorAll('[data-panel]'));
+  var lists = [].slice.call(root.querySelectorAll('[data-logos]'));
+  var logoFor = {all:'all', business:'biz', healthcare:'biz', rentals:'biz', reseller:'resale'};
+  function show(t, clicked){
+    if (!panels.some(function(p){ return p.getAttribute('data-panel') === t; })) t = 'all';
+    btns.forEach(function(b){ var on = b.getAttribute('data-for') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    panels.forEach(function(p){ p.hidden = p.getAttribute('data-panel') !== t; });
+    lists.forEach(function(l){ l.hidden = l.getAttribute('data-logos') !== logoFor[t]; });
+    try { localStorage.setItem('opal_pricing_for', t); } catch (e) {}
+    if (clicked) {
+      try { if (window.va) window.va('event', {name: 'Pricing choice', data: {type: t}}); } catch (e) {}
+      try { var u = new URL(location.href); if (t === 'all') u.searchParams.delete('for'); else u.searchParams.set('for', t); history.replaceState(history.state, '', u.pathname + u.search); } catch (e) {}
+      var lay = root.querySelector('.pt-layout');
+      if (lay && window.innerWidth < 900) lay.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-for'), true); }); });
+  var q = null, saved = null;
+  try { q = new URLSearchParams(location.search).get('for'); } catch (e) {}
+  try { saved = localStorage.getItem('opal_pricing_for'); } catch (e) {}
+  show(q || saved || 'all', false);
 })();
 </script>
 </body>
