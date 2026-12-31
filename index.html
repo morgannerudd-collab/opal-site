@@ -845,7 +845,7 @@ footer{background:var(--midnight);padding:52px}
     </div>
 
     <!-- Integrations -->
-    <button class="nav-btn" onclick="goTo('integrations')">Integrations</button>
+    <button class="nav-btn" onclick="goTo('integrations')">Connections</button>
 
     <!-- Pricing -->
     <button class="nav-btn" onclick="goTo('pricing')">Pricing</button>
@@ -1199,7 +1199,7 @@ footer{background:var(--midnight);padding:52px}
         <div class="wio-ey">Works with what you already use</div>
         <h2 class="wio-h2">Your tools, <em>finally speaking together.</em></h2>
         <div class="wio-mq"><div class="wio-mq-track"><div class="wio-mq-set"><span>QuickBooks</span><span>Xero</span><span>Stripe</span><span>HubSpot</span><span>Zoho CRM</span><span>Google Sheets</span><span>Bank &amp; credit card accounts</span><span>Google reviews</span><span>Slack</span><span>Google Analytics</span><span>Calendly</span><span>Klaviyo</span><span>Mailchimp</span><span class="wio-more">+ many more</span></div><div class="wio-mq-set" aria-hidden="true"><span>QuickBooks</span><span>Xero</span><span>Stripe</span><span>HubSpot</span><span>Zoho CRM</span><span>Google Sheets</span><span>Bank &amp; credit card accounts</span><span>Google reviews</span><span>Slack</span><span>Google Analytics</span><span>Calendly</span><span>Klaviyo</span><span>Mailchimp</span><span class="wio-more">+ many more</span></div></div></div>
-        <p class="wio-note">And many more — from marketing and ad platforms to scheduling and team tools. Don't see yours? <a href="mailto:morganne@myopal.io?subject=Integration%20request">Tell us what you use</a> — we build what operators ask for.</p>
+        <p class="wio-note">And many more — from marketing and ad platforms to scheduling and team tools. Don't see yours? <a href="mailto:morganne@myopal.io?subject=Connection%20request">Tell us what you use</a> — we build what operators ask for.</p>
       </div>
       <div class="wio-beta">
         <div>
@@ -1363,12 +1363,12 @@ footer{background:var(--midnight);padding:52px}
     <p>Opal Connect pulls data from every tool you already use — accounting, CRM, scheduling, payments — and feeds it into a single live view. No migrations. No ripping anything out.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <a href="https://app.myopal.io/register" class="btn-hero-p">Start connecting</a>
-      <a href="#" class="btn-hero-g" onclick="event.preventDefault();goTo('integrations')">View all integrations</a>
+      <a href="#" class="btn-hero-g" onclick="event.preventDefault();goTo('integrations')">See all connections</a>
     </div>
   </div>
   <section class="s-white">
     <div class="s-in">
-      <div class="ey">Integrations</div>
+      <div class="ey">Connections</div>
       <h2 class="s-h2">Works with everything<br>you already <em>rely on.</em></h2>
       <p class="s-sub">Connect in seconds. Opal uses OAuth and API connections — no manual exports, no CSV uploads, no data entry.</p>
       <div class="int-grid reveal" style="margin-top:40px">
@@ -1463,7 +1463,7 @@ footer{background:var(--midnight);padding:52px}
       </div>
     </div>
   </section>
-  <div class="cta-block"><h2 class="cta-h2">Your tools.<br><em>Finally one picture.</em></h2><p class="cta-sub">Connect your first integration in under 60 seconds.</p><div style="display:flex;gap:12px;justify-content:center"><a href="https://app.myopal.io/register" class="btn-hero-p">Start connecting</a></div><p class="cta-note">14-day free trial. Cancel anytime.</p></div>
+  <div class="cta-block"><h2 class="cta-h2">Your tools.<br><em>Finally one picture.</em></h2><p class="cta-sub">Connect your first tool in under 60 seconds.</p><div style="display:flex;gap:12px;justify-content:center"><a href="https://app.myopal.io/register" class="btn-hero-p">Start connecting</a></div><p class="cta-note">14-day free trial. Cancel anytime.</p></div>
 </div>
 
 
@@ -1652,7 +1652,7 @@ footer{background:var(--midnight);padding:52px}
             <li><img src="/logos/tiktok.svg" alt="" width="24" height="24"><span>TikTok Shop</span></li>
             <li><img src="/logos/bank.svg" alt="" width="24" height="24"><span>Your bank and cards</span></li>
           </ul>
-          <a class="pt-more" href="/integrations" onclick="event.preventDefault();goTo('integrations')">See all connections &rarr;</a>
+          <a class="pt-more" href="/connections" onclick="event.preventDefault();goTo('integrations')">See all connections &rarr;</a>
         </aside>
       </div>
       <p class="pt-note">Questions about what fits your business? <a href="mailto:morganne@myopal.io?subject=Opal">Talk to us</a>.</p>
@@ -1816,7 +1816,7 @@ footer{background:var(--midnight);padding:52px}
                   <circle cx="22" cy="18" r="2" fill="#C5DEDA" opacity=".7"/>
                 </svg>
               </div>
-              <div style="font-size:12px;font-weight:600;color:var(--midnight);margin-bottom:5px">Native integrations</div>
+              <div style="font-size:12px;font-weight:600;color:var(--midnight);margin-bottom:5px">Built-in connections</div>
               <div style="font-size:11px;font-weight:300;color:var(--text-secondary);line-height:1.55">Live at launch with dozens more on the roadmap — no middleware required.</div>
             </div>
 
@@ -1886,7 +1886,7 @@ footer{background:var(--midnight);padding:52px}
       <ul>
         <li><a onclick="goTo('about')">About</a></li>
         <li><a onclick="goTo('pricing')">Pricing</a></li>
-        <li><a onclick="goTo('integrations')">Integrations</a></li>
+        <li><a onclick="goTo('integrations')">Connections</a></li>
         <li><a href="mailto:morganne@myopal.io">Contact</a></li>
       </ul>
     </div>
@@ -1913,13 +1913,13 @@ function goTo(page, fromHistory) {
   if (target) {
     target.classList.add('active');
     window.scrollTo(0, 0);
-    const pageTitles = { tos: 'Terms of Service', privacy: 'Privacy Policy' };
+    const pageTitles = { tos: 'Terms of Service', privacy: 'Privacy Policy', integrations: 'Connections' };
     document.title = page === 'home'
       ? 'Opal — AI-Powered Business Management Software'
       : 'Opal — ' + (pageTitles[page] || page.charAt(0).toUpperCase() + page.slice(1));
   }
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  const map = {hub:'Product',pulse:'Product',crew:'Product',connect:'Product',canvas:'Product',integrations:'Integrations',pricing:'Pricing',about:'About'};
+  const map = {hub:'Product',pulse:'Product',crew:'Product',connect:'Product',canvas:'Product',integrations:'Connections',pricing:'Pricing',about:'About'};
   if (map[page]) {
     document.querySelectorAll('.nav-btn').forEach(b => { if(b.textContent.trim().startsWith(map[page])) b.classList.add('active'); });
   }
@@ -1927,7 +1927,7 @@ function goTo(page, fromHistory) {
   // fromHistory = true means the browser already changed the URL (back/forward),
   // so pushing again would create a loop.
   if (!fromHistory && target) {
-    const path = (page === 'home') ? '/' : '/' + page;
+    const path = (page === 'home') ? '/' : '/' + (page === 'integrations' ? 'connections' : page);
     if (window.location.pathname !== path) {
       history.pushState({ page: page }, '', path);
     }
@@ -1944,7 +1944,8 @@ window.addEventListener('popstate', function (e) {
 
 // Read the current URL and return a page id ('/about' -> 'about')
 function pageFromPath() {
-  const slug = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  let slug = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  if (slug === 'connections') slug = 'integrations';
   return (slug && document.getElementById('page-' + slug)) ? slug : 'home';
 }
 
