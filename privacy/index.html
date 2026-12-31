@@ -67,7 +67,7 @@ footer{background:var(--midnight);color:#9FB2AA;padding:32px 52px;font-size:13px
   <a href="/" class="nav-back">← Back to home</a>
 </nav>
 
-<!-- DRAFT of the next Privacy Policy version (branch legal/next-version). Not published. Before publishing: set the "Last updated" date, make the permanent dated copy, post to the Product Director in the shared log, and remove this comment. Section 2.9 (Facebook and Instagram) was added on 31 Dec 2026 before the connection was built: check it against the permissions the app really asks Meta for before publishing. -->
+<!-- DRAFT of the next Privacy Policy version (branch legal/next-version). Not published. Before publishing: set the "Last updated" date, make the permanent dated copy, post to the Product Director in the shared log, and remove this comment. Section 2.9 (Facebook Pages) was rewritten on 31 Dec 2026 to match the connection as built (app commit 271252a): three permissions (pages_show_list, pages_read_engagement, pages_manage_posts), and Opal reads back the Page name and identifier only. Instagram is not connected yet: add it to 2.9 when the Rentals chat posts its permissions. Before publishing, the Product Director confirms that Disconnect on the Connections page deletes the Meta access token at the connection provider; on 31 Dec 2026 only the Disconnect button on the Marketing page did. -->
 <main class="legal-page">
   <div class="legal-eyebrow">Legal</div>
   <h1>Privacy Policy</h1>
@@ -163,14 +163,15 @@ footer{background:var(--midnight);color:#9FB2AA;padding:32px 52px;font-size:13px
   <h3 id="pp-links">2.8 Private Screen Links</h3>
   <p>Some screens can be opened by a private link with no sign-in, such as a display for a TV in your workplace, a guest's booking page or an agreement to sign. Anyone who has the link can see that screen, so share it with care. A TV display shows business-level numbers only. You can switch a display link off and replace it at any time.</p>
 
-  <h3 id="pp-meta">2.9 Facebook and Instagram</h3>
-  <p>If you connect a Facebook Page or an Instagram professional account, you choose on Meta's own screen which Pages and accounts Opal may use, and Opal receives only what that permission covers.</p>
+  <h3 id="pp-meta">2.9 Facebook Pages</h3>
+  <p>If you connect a Facebook Page so that Opal can publish posts for you, you choose on Facebook's own screen which Pages Opal may use. Meta is the company that runs Facebook.</p>
   <ul>
-    <li><strong>What we access.</strong> The names and identifiers of the Pages and Instagram accounts you choose, and the permission Meta gives us to publish to them.</li>
-    <li><strong>How we use it.</strong> Only to publish the posts, photos and videos you have approved, to the Page or account you chose, at the time you approved, and to show you what was published. Opal does not publish anything you have not approved.</li>
-    <li><strong>How we store it.</strong> In your own Opal account, separated from every other customer's data. Your access token is held by our connection provider (Nango, see Section 5) and is never sent to your browser.</li>
+    <li><strong>What we ask Facebook for.</strong> Three permissions: to see the Pages you choose to share with Opal, to publish posts to those Pages, and a third that Facebook requires of any app that publishes to a Page. That third permission would also let an app read a Page's posts and details about its followers. Opal does not read them.</li>
+    <li><strong>What we access.</strong> The name and identifier of each Page you share with Opal, and nothing else. Opal does not read your posts, followers, messages, comments, likes or view counts.</li>
+    <li><strong>How we use it.</strong> Only to publish the posts, photos and videos you have approved, to the Page you chose, when you approve them, and to show you what was published. Opal does not publish anything you have not approved.</li>
+    <li><strong>How we store it.</strong> The name and identifier of the Page you chose, and a record of each post Opal published for you (the Page, the time, who approved it and the link to the post), are kept in your own Opal account, separated from every other customer's data. Your access token is held by our connection provider (Nango, see Section 5) and is never sent to your browser. The key Facebook issues for a Page is fetched each time a post is published and is not stored.</li>
     <li><strong>Who we share it with.</strong> Only the service providers in Section 5 that we need to run this feature for you. We do not sell information we receive from Meta, and we do not use it for advertising or to build profiles of people.</li>
-    <li><strong>Stopping and deleting.</strong> Disconnect the account on your Connections page, or remove Opal in your Facebook settings under Business Integrations. To have information Opal received from Facebook or Instagram deleted, with or without closing your Opal account, follow the steps at <a href="/data-deletion">myopal.io/data-deletion</a>. Posts already published stay on Facebook or Instagram until you delete them there.</li>
+    <li><strong>Stopping and deleting.</strong> Disconnect Facebook in Opal, or remove Opal in your Facebook settings under Business Integrations. Opal stops publishing at once. To have information Opal received from Facebook deleted, with or without closing your Opal account, follow the steps at <a href="/data-deletion">myopal.io/data-deletion</a>. Posts already published stay on Facebook until you delete them there.</li>
   </ul>
 
   <h2 id="pp-use">3. How We Use Your Information</h2>
