@@ -718,16 +718,66 @@ footer{background:var(--midnight);padding:52px}
 <style>
 /* ===== Pricing page — 2026-12-31 ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.page-header p.pt-assure{font-size:13px;color:var(--text-muted);margin:14px auto 0}
+
+/* the "what kind of business" pop-up */
+.pc-modal{position:fixed;inset:0;z-index:500;display:flex;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:inherit;overflow:auto;overscroll-behavior:contain;background:rgba(20,28,32,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:pc-fade .35s ease both}
+.pc-modal:not([open]){display:none}
+.pc-modal::backdrop{background:transparent}
+html.pc-locked,html.pc-locked body{overflow:hidden}
+.pc-modal.closing{animation:pc-fade-out .35s ease both}
+.pc-card{margin:auto;width:100%;max-width:760px;background:var(--white);border-radius:20px;padding:44px 44px 34px;text-align:center;box-shadow:0 40px 90px rgba(20,28,32,.28);animation:pc-rise .5s cubic-bezier(.2,.8,.2,1) both}
+.pc-modal.closing .pc-card{animation:pc-sink .35s ease both}
+.pc-card:focus{outline:none}
+.pc-card h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,44px);font-weight:300;line-height:1.1;color:var(--midnight);margin:6px 0 10px}
+.pc-card h2 em{font-style:italic;color:var(--sage)}
+.pc-card>p{font-size:15px;font-weight:300;color:var(--text-secondary);margin:0 0 26px}
+.pc-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pc-opt{position:relative;display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;font-family:'DM Sans',sans-serif;background:var(--chalk);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s;animation:pc-up .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--i) * .07s)}
+.pc-opt .pc-ic{grid-row:1/3;width:48px;height:48px;border-radius:12px;background:var(--air);display:flex;align-items:center;justify-content:center;transition:background .25s,transform .25s}
+.pc-opt svg{width:24px;height:24px;fill:none;stroke:var(--sage);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.pc-opt b{font-size:15px;font-weight:500;color:var(--midnight);align-self:end}
+.pc-opt span:not(.pc-ic){font-size:12.5px;font-weight:300;color:var(--text-muted);align-self:start;margin-top:2px}
+.pc-opt:hover,.pc-opt:focus-visible{transform:translateY(-3px);background:var(--white);border-color:var(--sage);box-shadow:0 14px 30px rgba(20,28,32,.09);outline:none}
+.pc-opt:hover .pc-ic,.pc-opt:focus-visible .pc-ic{background:var(--sage);transform:rotate(-4deg) scale(1.05)}
+.pc-opt:hover svg,.pc-opt:focus-visible svg{stroke:var(--white)}
+.pc-opt.picked{border-color:var(--midnight);box-shadow:inset 0 0 0 1px var(--midnight)}
+.pc-opt.chosen{animation:pc-pop .28s ease both;border-color:var(--sage);background:var(--white)}
+.pc-opt.chosen .pc-ic{background:var(--sage)}
+.pc-opt.chosen svg{stroke:var(--white)}
+.pc-opt-all{margin-top:20px;background:none;border:0;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--sage);cursor:pointer;text-decoration:underline;text-underline-offset:3px;animation:pc-up .55s ease both;animation-delay:.5s}
+
+/* the header that shows after a choice */
+.pc-head{position:relative;overflow:hidden;isolation:isolate}
+.pc-head::before,.pc-head::after{content:'';position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(40px)}
+.pc-head::before{width:440px;height:440px;left:-120px;top:-160px;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);animation:pc-drift-a 16s ease-in-out infinite alternate}
+.pc-head::after{width:520px;height:520px;right:-160px;bottom:-260px;background:radial-gradient(circle,var(--mist),rgba(197,222,218,0) 70%);opacity:.75;animation:pc-drift-b 20s ease-in-out infinite alternate}
+.pc-hero[hidden]{display:none}
+.pc-hero>*{animation:pc-up .6s cubic-bezier(.2,.8,.2,1) both}
+.pc-hero>*:nth-child(2){animation-delay:.06s}.pc-hero>*:nth-child(3){animation-delay:.12s}.pc-hero>*:nth-child(4){animation-delay:.18s}.pc-hero>*:nth-child(5){animation-delay:.24s}.pc-hero>*:nth-child(6){animation-delay:.3s}
+.page-header .pc-hero h1{max-width:900px;font-size:clamp(40px,5.4vw,66px);margin-bottom:10px}
+.pc-hero .pt-tag{margin:0 0 12px}
+.page-header .pc-hero p.pc-sub{max-width:560px;margin:0 auto 14px}
+.pc-price{display:inline-block;font-size:15px;font-weight:500;color:var(--sage);background:var(--white);border:1px solid var(--mist);border-radius:999px;padding:6px 16px;margin-bottom:22px}
+.pc-cta-row{display:flex;justify-content:center}
+.pc-cta{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pc-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,28,32,.18)}
+.pc-cta::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:pc-shine 4.5s ease-in-out 1.2s infinite}
+.page-header p.pc-assure{font-size:13px;color:var(--text-muted);margin:14px auto 0}
+.pc-change{margin-top:18px;background:none;border:0;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--sage);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* table and logos */
 .pt-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;align-items:start;scroll-margin-top:84px}
 .pt-wrap{min-width:0}
+.pc-panel[hidden],.pt-reel[hidden]{display:none}
 .pt{width:100%;border-collapse:collapse;font-family:'DM Sans',sans-serif}
 .pt thead th{position:sticky;top:67px;z-index:2;background:var(--white);font-size:14px;font-weight:500;color:var(--midnight);text-align:center;padding:14px 12px;border-bottom:1px solid var(--midnight);vertical-align:bottom}
 .pt thead th:first-child{text-align:left}
 .pt-price{display:block;font-size:12px;font-weight:500;color:var(--sage);margin-top:3px;white-space:nowrap}
-.pt-tag{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:500;letter-spacing:.03em;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:1px 8px}
-.pt td{font-size:14px;font-weight:300;color:var(--midnight);line-height:1.45;padding:13px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.pt-tag{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:500;letter-spacing:.03em;color:var(--text-muted);background:var(--white);border:1px solid var(--border);border-radius:999px;padding:1px 8px}
+.pt td{font-size:14px;font-weight:300;color:var(--midnight);line-height:1.45;padding:13px 12px;border-bottom:1px solid var(--border);vertical-align:middle;transition:background .2s}
 .pt td+td{text-align:center;width:17%}
+.pt.pt-2 td+td{width:20%}
+.pt.pt-1 td+td{width:28%}
 .pt tbody tr:not(.pt-sec):hover td{background:var(--air)}
 .pt-sec th{text-align:left;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);padding:28px 12px 8px;border-bottom:1px solid var(--border)}
 .pt tbody tr.pt-sec:first-child th{padding-top:18px}
@@ -738,55 +788,70 @@ footer{background:var(--midnight);padding:52px}
 .pt-legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--text-secondary);margin-top:14px}
 .pt-legend>span{display:inline-flex;align-items:center;gap:6px}
 .pt-legend .pt-ck{width:16px;height:16px}
-.pt-side{position:sticky;top:91px;background:var(--air);border:1px solid var(--mist);border-radius:14px;padding:22px 20px;min-width:0}
-.pt-side-h{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
-.pt-side-p{font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.55;margin:6px 0 16px}
-.pt-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
-.pt-logos li{display:flex;align-items:center;gap:10px;min-width:0;font-size:13.5px;color:var(--midnight)}
-.pt-logos span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pt-logos img{width:24px;height:24px;object-fit:contain;border-radius:6px;background:var(--white);flex-shrink:0}
-.pt-more{display:inline-block;margin-top:18px;font-size:13px;color:var(--sage);text-decoration:none;cursor:pointer}
-.pt-more:hover{text-decoration:underline}
-.pc-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:880px;margin:4px auto 0}
-.pc-choice{font-family:'DM Sans',sans-serif;text-align:left;background:var(--white);border:1px solid var(--mist);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.pc-choice b{display:block;font-size:14px;font-weight:500;color:var(--midnight)}
-.pc-choice span{display:block;font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px}
-.pc-choice:hover{border-color:var(--sage)}
-.pc-choice.on{border-color:var(--midnight);box-shadow:inset 0 0 0 1px var(--midnight)}
-.pc-all{margin-top:16px;background:none;border:0;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--sage);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.pc-all.on{color:var(--midnight);text-decoration:none;font-weight:500}
-.pc-panel[hidden],.pt-logos[hidden]{display:none}
-.pc-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:22px;border-bottom:1px solid var(--border)}
-.pc-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--midnight);line-height:1.15}
-.pc-name .pt-tag{vertical-align:middle;margin:0 0 0 8px;font-family:'DM Sans',sans-serif}
-.pc-price{font-size:14px;font-weight:500;color:var(--sage);margin-top:4px}
-.pc-lead{font-size:15px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin:22px 0 16px}
+.pc-panel.show tbody tr{animation:pc-row .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--r,0) * 35ms)}
+.pc-panel.show .pt-ck path{stroke-dasharray:16;stroke-dashoffset:16;animation:pc-draw .45s ease forwards;animation-delay:calc(.25s + var(--r,0) * 35ms)}
+.pc-lead{font-size:15px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin:6px 0 16px}
 .pc-coming{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
 .pc-coming li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:300;color:var(--midnight);line-height:1.45}
 .pc-coming li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sage);margin-top:7px;flex-shrink:0}
-.pt-cta{text-align:center;margin-top:34px}
-.pt.pt-2 td+td{width:20%}
-.pt.pt-1 td+td{width:28%}
+.pc-panel.show .pc-coming li{animation:pc-row .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--r,0) * 60ms)}
+.pt-side{position:sticky;top:91px;background:var(--air);border:1px solid var(--mist);border-radius:14px;padding:22px 20px;min-width:0}
+.pt-side-h{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
+.pt-side-p{font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.55;margin:6px 0 10px}
+.pt-reel{height:420px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent)}
+.pt-reel-track{animation:pc-reel-up 32s linear infinite}
+.pt-reel:hover .pt-reel-track{animation-play-state:paused}
+.pt-reel ul{list-style:none;margin:0;padding:0}
+.pt-reel li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14px;font-weight:400;color:var(--midnight)}
+.pt-reel img{width:26px;height:26px;object-fit:contain;border-radius:7px;background:var(--white);flex-shrink:0;box-shadow:0 2px 6px rgba(20,28,32,.06)}
+.pt-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--sage);text-decoration:none;cursor:pointer}
+.pt-more:hover{text-decoration:underline}
 .pt-note{font-size:14px;font-weight:300;color:var(--text-secondary);text-align:center;margin-top:40px}
 .pt-note a{color:var(--sage)}
+
+@keyframes pc-fade{from{opacity:0}to{opacity:1}}
+@keyframes pc-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes pc-rise{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pc-sink{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-12px) scale(1.02)}}
+@keyframes pc-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pc-row{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pc-draw{to{stroke-dashoffset:0}}
+@keyframes pc-shine{0%{left:-60%}22%{left:130%}100%{left:130%}}
+@keyframes pc-reel-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes pc-reel-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pc-pop{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1.02)}}
+@keyframes pc-drift-a{from{transform:translate(0,0)}to{transform:translate(180px,90px)}}
+@keyframes pc-drift-b{from{transform:translate(0,0)}to{transform:translate(-200px,-70px)}}
+
 @media (max-width:900px){
   .pt-layout{grid-template-columns:minmax(0,1fr);gap:32px}
-  .pt-side{position:static}
-  .pt-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pc-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pt-side{position:static;overflow:hidden}
+  .pt-reel{height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+  .pt-reel-track{display:flex;width:max-content;animation-name:pc-reel-left}
+  .pt-reel ul{display:flex;gap:22px;padding-right:22px}
+  .pt-reel li{padding:4px 0;white-space:nowrap}
   .pt thead th{top:57px}
 }
 @media (max-width:600px){
+  .pc-modal{padding:14px}
+  .pc-card{padding:30px 18px 22px;border-radius:16px}
+  .pc-opts{grid-template-columns:1fr;gap:8px}
+  .pc-opt{padding:12px 14px;grid-template-columns:40px 1fr;column-gap:12px}
+  .pc-opt .pc-ic{width:40px;height:40px;border-radius:10px}
   .pt th,.pt td{padding-left:8px;padding-right:8px}
   .pt td{font-size:13px}
-  .pt thead th{font-size:13px}
   .pt thead th{font-size:12px}
   .pt-price{font-size:11px;white-space:normal}
   .pt-tag{font-size:9.5px;padding:1px 6px}
-  .pt-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pc-name{font-size:25px}
   .pc-coming{grid-template-columns:1fr}
-  .pc-choice{padding:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  .pc-modal,.pc-card,.pc-opt,.pc-opt-all,.pc-hero>*,.pc-panel.show tbody tr,.pc-panel.show .pc-coming li,.pc-head::before,.pc-head::after{animation:none!important}
+  .pc-panel.show .pt-ck path{animation:none;stroke-dashoffset:0}
+  .pc-cta::after{display:none}
+  .pt-reel-track{animation:none}
+  .pt-reel ul[aria-hidden]{display:none}
+  .pt-reel{height:auto;-webkit-mask-image:none;mask-image:none}
 }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -1471,17 +1536,59 @@ footer{background:var(--midnight);padding:52px}
      PAGE: PRICING
 ════════════════════════════════ -->
 <div class="page" id="page-pricing">
-  <div class="page-header">
-    <div class="ey">Pricing</div>
-    <h1>What kind of business <em>do you run?</em></h1>
-    <p>Pick one to see what's included and where pricing starts. Every plan starts with a 14-day free trial.</p>
-    <div class="pc-choices" role="group" aria-label="What kind of business do you run?">
-      <button type="button" class="pc-choice" data-for="business" aria-pressed="false"><b>Service or product business</b><span>Cleaning, agencies, restaurants and more</span></button>
-      <button type="button" class="pc-choice" data-for="healthcare" aria-pressed="false"><b>Healthcare practice</b><span>Therapy practices and clinics</span></button>
-      <button type="button" class="pc-choice" data-for="reseller" aria-pressed="false"><b>Reseller</b><span>Clothing, sneakers, collectibles</span></button>
-      <button type="button" class="pc-choice" data-for="rentals" aria-pressed="false"><b>Rental properties</b><span>Short- and long-term rentals</span></button>
+  <dialog class="pc-modal" id="pc-modal" aria-labelledby="pc-modal-h">
+    <div class="pc-card" tabindex="-1" autofocus>
+      <div class="ey">Pricing</div>
+      <h2 id="pc-modal-h">What kind of business <em>do you run?</em></h2>
+      <p>Pick one and we'll show you what's included.</p>
+      <div class="pc-opts">
+        <button type="button" class="pc-opt" data-for="business" style="--i:0"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M4 13h16"/></svg></span><b>Service or product business</b><span>Cleaning, agencies, restaurants and more</span></button>
+        <button type="button" class="pc-opt" data-for="healthcare" style="--i:1"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg></span><b>Healthcare practice</b><span>Therapy practices and clinics</span></button>
+        <button type="button" class="pc-opt" data-for="reseller" style="--i:2"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a2 2 0 1 1 2-2"/><path d="M12 7.2v1.3L3.6 14.6A1.6 1.6 0 0 0 4.6 17.5h14.8a1.6 1.6 0 0 0 1-2.9L12 8.5"/></svg></span><b>Reseller</b><span>Clothing, sneakers, collectibles</span></button>
+        <button type="button" class="pc-opt" data-for="rentals" style="--i:3"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4.5l8.5 6.5"/><path d="M5.5 9.8V19.5h13V9.8"/><path d="M10 19.5v-5h4v5"/></svg></span><b>Rental properties</b><span>Short- and long-term rentals</span></button>
+      </div>
+      <button type="button" class="pc-opt-all" data-for="all">Not sure? Compare everything</button>
     </div>
-    <button type="button" class="pc-all" data-for="all" aria-pressed="true">Compare all</button>
+  </dialog>
+  <div class="page-header pc-head">
+    <div class="ey">Pricing</div>
+    <div class="pc-hero" data-hero="all">
+      <h1>What's <em>included.</em></h1>
+      <p class="pc-sub">Every plan starts with a 14-day free trial. Starting prices are at the top of each column.</p>
+      <div class="pc-cta-row"><a class="btn-hero-p pc-cta" href="https://app.myopal.io/register">Start your 14-day free trial</a></div>
+      <p class="pc-assure">Cancel before your trial ends and pay nothing.</p>
+    </div>
+    <div class="pc-hero" data-hero="business" hidden>
+      <h1>Opal for your <em>business.</em></h1>
+      <p class="pc-sub">Here's what's included. Start free for 14 days and pick your plan during setup.</p>
+      <div class="pc-price">From $600/mo</div>
+      <div class="pc-cta-row"><a class="btn-hero-p pc-cta" href="https://app.myopal.io/register">Start your 14-day free trial</a></div>
+      <p class="pc-assure">Cancel before your trial ends and pay nothing.</p>
+    </div>
+    <div class="pc-hero" data-hero="healthcare" hidden>
+      <h1>Opal for healthcare <em>practices.</em></h1>
+      <span class="pt-tag">Opening soon</span>
+      <p class="pc-sub">Here's what's included for practices.</p>
+      <div class="pc-price">From $600/mo</div>
+      <div class="pc-cta-row"><a class="btn-hero-p pc-cta" href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20Practices">Talk to us</a></div>
+      <p class="pc-assure">Tell us about your practice and we'll walk you through it.</p>
+    </div>
+    <div class="pc-hero" data-hero="reseller" hidden>
+      <h1>Opal for <em>resellers.</em></h1>
+      <p class="pc-sub">One plan with everything below. Start free for 14 days.</p>
+      <div class="pc-price">$79/mo</div>
+      <div class="pc-cta-row"><a class="btn-hero-p pc-cta" href="https://app.myopal.io/register">Start your 14-day free trial</a></div>
+      <p class="pc-assure">Cancel before your trial ends and pay nothing.</p>
+    </div>
+    <div class="pc-hero" data-hero="rentals" hidden>
+      <h1>Opal for rental <em>properties.</em></h1>
+      <span class="pt-tag">Opening soon</span>
+      <p class="pc-sub">For owners who manage their own short- and long-term rentals.</p>
+      <div class="pc-price">Pricing coming soon</div>
+      <div class="pc-cta-row"><a class="btn-hero-p pc-cta" href="mailto:morganne@myopal.io?subject=Opal%20for%20Rentals">Talk to us</a></div>
+      <p class="pc-assure">Want to hear first? Leave us a note.</p>
+    </div>
+    <button type="button" class="pc-change" id="pc-change" hidden>Change business type</button>
   </div>
   <section class="s-white">
     <div class="s-in">
@@ -1525,13 +1632,8 @@ footer{background:var(--midnight);padding:52px}
             </tbody>
           </table>
           <p class="pt-legend"><span><svg class="pt-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg> Included</span><span><span class="pt-pro">Pro</span> Included with the Pro plan</span></p>
-          <div class="pt-cta"><a class="btn-hero-p" href="https://app.myopal.io/register">Start your 14-day free trial</a></div>
           </div>
           <div class="pc-panel" data-panel="business" hidden>
-          <div class="pc-top">
-            <div><div class="pc-name">Opal for your business</div><div class="pc-price">From $600/mo</div></div>
-            <a class="btn-hero-p" href="https://app.myopal.io/register">Start your 14-day free trial</a>
-          </div>
           <table class="pt pt-2">
             <thead><tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col">Starter</th><th scope="col">Pro</th></tr></thead>
             <tbody>
@@ -1549,10 +1651,6 @@ footer{background:var(--midnight);padding:52px}
           </table>
           </div>
           <div class="pc-panel" data-panel="healthcare" hidden>
-          <div class="pc-top">
-            <div><div class="pc-name">Opal for healthcare practices <span class="pt-tag">Opening soon</span></div><div class="pc-price">From $600/mo</div></div>
-            <a class="btn-hero-p" href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20Practices">Talk to us</a>
-          </div>
           <table class="pt pt-2">
             <thead><tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col">Starter</th><th scope="col">Pro</th></tr></thead>
             <tbody>
@@ -1574,10 +1672,6 @@ footer{background:var(--midnight);padding:52px}
           </table>
           </div>
           <div class="pc-panel" data-panel="reseller" hidden>
-          <div class="pc-top">
-            <div><div class="pc-name">Opal for resellers</div><div class="pc-price">$79/mo &middot; one plan, with everything below</div></div>
-            <a class="btn-hero-p" href="https://app.myopal.io/register">Start your 14-day free trial</a>
-          </div>
           <table class="pt pt-1">
             <thead><tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col">Reseller plan</th></tr></thead>
             <tbody>
@@ -1598,11 +1692,7 @@ footer{background:var(--midnight);padding:52px}
           </table>
           </div>
           <div class="pc-panel" data-panel="rentals" hidden>
-          <div class="pc-top">
-            <div><div class="pc-name">Opal for rental properties <span class="pt-tag">Opening soon</span></div><div class="pc-price">Pricing coming soon</div></div>
-            <a class="btn-hero-p" href="mailto:morganne@myopal.io?subject=Opal%20for%20Rentals">Talk to us</a>
-          </div>
-            <p class="pc-lead">For owners who manage their own short- and long-term rentals. What's coming:</p>
+            <p class="pc-lead">What's coming:</p>
             <ul class="pc-coming">
               <li>Guest and tenant messages</li>
               <li>Pricing and calendar</li>
@@ -1616,42 +1706,94 @@ footer{background:var(--midnight);padding:52px}
         <aside class="pt-side" aria-label="Works with">
           <div class="pt-side-h">Works with</div>
           <p class="pt-side-p">Opal connects to the tools and shops you already use.</p>
-          <ul class="pt-logos" data-logos="all">
-            <li><img src="/logos/quickbooks.png" alt="" width="24" height="24"><span>QuickBooks</span></li>
-            <li><img src="/logos/ebay.svg" alt="" width="24" height="24"><span>eBay</span></li>
-            <li><img src="/logos/stripe.png" alt="" width="24" height="24"><span>Stripe</span></li>
-            <li><img src="/logos/poshmark.png" alt="" width="24" height="24"><span>Poshmark</span></li>
-            <li><img src="/logos/hubspot.png" alt="" width="24" height="24"><span>HubSpot</span></li>
-            <li><img src="/logos/depop.png" alt="" width="24" height="24"><span>Depop</span></li>
-            <li><img src="/logos/shopify.png" alt="" width="24" height="24"><span>Shopify</span></li>
-            <li><img src="/logos/vinted.png" alt="" width="24" height="24"><span>Vinted</span></li>
-            <li><img src="/logos/mailchimp.png" alt="" width="24" height="24"><span>Mailchimp</span></li>
-            <li><img src="/logos/whatnot.png" alt="" width="24" height="24"><span>Whatnot</span></li>
-          </ul>
-          <ul class="pt-logos" data-logos="biz" hidden>
-            <li><img src="/logos/quickbooks.png" alt="" width="24" height="24"><span>QuickBooks</span></li>
-            <li><img src="/logos/stripe.png" alt="" width="24" height="24"><span>Stripe</span></li>
-            <li><img src="/logos/hubspot.png" alt="" width="24" height="24"><span>HubSpot</span></li>
-            <li><img src="/logos/shopify.png" alt="" width="24" height="24"><span>Shopify</span></li>
-            <li><img src="/logos/googlesheets.svg" alt="" width="24" height="24"><span>Google Sheets</span></li>
-            <li><img src="/logos/googleanalytics.svg" alt="" width="24" height="24"><span>Google Analytics</span></li>
-            <li><img src="/logos/mailchimp.png" alt="" width="24" height="24"><span>Mailchimp</span></li>
-            <li><img src="/logos/klaviyo.png" alt="" width="24" height="24"><span>Klaviyo</span></li>
-            <li><img src="/logos/zoho.png" alt="" width="24" height="24"><span>Zoho</span></li>
-            <li><img src="/logos/bank.svg" alt="" width="24" height="24"><span>Your bank and cards</span></li>
-          </ul>
-          <ul class="pt-logos" data-logos="resale" hidden>
-            <li><img src="/logos/ebay.svg" alt="" width="24" height="24"><span>eBay</span></li>
-            <li><img src="/logos/poshmark.png" alt="" width="24" height="24"><span>Poshmark</span></li>
-            <li><img src="/logos/depop.png" alt="" width="24" height="24"><span>Depop</span></li>
-            <li><img src="/logos/vinted.png" alt="" width="24" height="24"><span>Vinted</span></li>
-            <li><img src="/logos/whatnot.png" alt="" width="24" height="24"><span>Whatnot</span></li>
-            <li><img src="/logos/etsy.png" alt="" width="24" height="24"><span>Etsy</span></li>
-            <li><img src="/logos/mercari.png" alt="" width="24" height="24"><span>Mercari</span></li>
-            <li><img src="/logos/grailed.png" alt="" width="24" height="24"><span>Grailed</span></li>
-            <li><img src="/logos/tiktok.svg" alt="" width="24" height="24"><span>TikTok Shop</span></li>
-            <li><img src="/logos/bank.svg" alt="" width="24" height="24"><span>Your bank and cards</span></li>
-          </ul>
+          <div class="pt-reel" data-logos="all">
+            <div class="pt-reel-track">
+              <ul>
+                <li><img src="/logos/quickbooks.png" alt="" width="26" height="26"><span>QuickBooks</span></li>
+                <li><img src="/logos/ebay.svg" alt="" width="26" height="26"><span>eBay</span></li>
+                <li><img src="/logos/stripe.png" alt="" width="26" height="26"><span>Stripe</span></li>
+                <li><img src="/logos/poshmark.png" alt="" width="26" height="26"><span>Poshmark</span></li>
+                <li><img src="/logos/hubspot.png" alt="" width="26" height="26"><span>HubSpot</span></li>
+                <li><img src="/logos/depop.png" alt="" width="26" height="26"><span>Depop</span></li>
+                <li><img src="/logos/shopify.png" alt="" width="26" height="26"><span>Shopify</span></li>
+                <li><img src="/logos/vinted.png" alt="" width="26" height="26"><span>Vinted</span></li>
+                <li><img src="/logos/googlesheets.svg" alt="" width="26" height="26"><span>Google Sheets</span></li>
+                <li><img src="/logos/whatnot.png" alt="" width="26" height="26"><span>Whatnot</span></li>
+                <li><img src="/logos/mailchimp.png" alt="" width="26" height="26"><span>Mailchimp</span></li>
+                <li><img src="/logos/etsy.png" alt="" width="26" height="26"><span>Etsy</span></li>
+              </ul>
+              <ul aria-hidden="true">
+                <li><img src="/logos/quickbooks.png" alt="" width="26" height="26"><span>QuickBooks</span></li>
+                <li><img src="/logos/ebay.svg" alt="" width="26" height="26"><span>eBay</span></li>
+                <li><img src="/logos/stripe.png" alt="" width="26" height="26"><span>Stripe</span></li>
+                <li><img src="/logos/poshmark.png" alt="" width="26" height="26"><span>Poshmark</span></li>
+                <li><img src="/logos/hubspot.png" alt="" width="26" height="26"><span>HubSpot</span></li>
+                <li><img src="/logos/depop.png" alt="" width="26" height="26"><span>Depop</span></li>
+                <li><img src="/logos/shopify.png" alt="" width="26" height="26"><span>Shopify</span></li>
+                <li><img src="/logos/vinted.png" alt="" width="26" height="26"><span>Vinted</span></li>
+                <li><img src="/logos/googlesheets.svg" alt="" width="26" height="26"><span>Google Sheets</span></li>
+                <li><img src="/logos/whatnot.png" alt="" width="26" height="26"><span>Whatnot</span></li>
+                <li><img src="/logos/mailchimp.png" alt="" width="26" height="26"><span>Mailchimp</span></li>
+                <li><img src="/logos/etsy.png" alt="" width="26" height="26"><span>Etsy</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-reel" data-logos="biz" hidden>
+            <div class="pt-reel-track">
+              <ul>
+                <li><img src="/logos/quickbooks.png" alt="" width="26" height="26"><span>QuickBooks</span></li>
+                <li><img src="/logos/stripe.png" alt="" width="26" height="26"><span>Stripe</span></li>
+                <li><img src="/logos/hubspot.png" alt="" width="26" height="26"><span>HubSpot</span></li>
+                <li><img src="/logos/shopify.png" alt="" width="26" height="26"><span>Shopify</span></li>
+                <li><img src="/logos/googlesheets.svg" alt="" width="26" height="26"><span>Google Sheets</span></li>
+                <li><img src="/logos/googleanalytics.svg" alt="" width="26" height="26"><span>Google Analytics</span></li>
+                <li><img src="/logos/mailchimp.png" alt="" width="26" height="26"><span>Mailchimp</span></li>
+                <li><img src="/logos/klaviyo.png" alt="" width="26" height="26"><span>Klaviyo</span></li>
+                <li><img src="/logos/zoho.png" alt="" width="26" height="26"><span>Zoho</span></li>
+                <li><img src="/logos/bank.svg" alt="" width="26" height="26"><span>Your bank and cards</span></li>
+              </ul>
+              <ul aria-hidden="true">
+                <li><img src="/logos/quickbooks.png" alt="" width="26" height="26"><span>QuickBooks</span></li>
+                <li><img src="/logos/stripe.png" alt="" width="26" height="26"><span>Stripe</span></li>
+                <li><img src="/logos/hubspot.png" alt="" width="26" height="26"><span>HubSpot</span></li>
+                <li><img src="/logos/shopify.png" alt="" width="26" height="26"><span>Shopify</span></li>
+                <li><img src="/logos/googlesheets.svg" alt="" width="26" height="26"><span>Google Sheets</span></li>
+                <li><img src="/logos/googleanalytics.svg" alt="" width="26" height="26"><span>Google Analytics</span></li>
+                <li><img src="/logos/mailchimp.png" alt="" width="26" height="26"><span>Mailchimp</span></li>
+                <li><img src="/logos/klaviyo.png" alt="" width="26" height="26"><span>Klaviyo</span></li>
+                <li><img src="/logos/zoho.png" alt="" width="26" height="26"><span>Zoho</span></li>
+                <li><img src="/logos/bank.svg" alt="" width="26" height="26"><span>Your bank and cards</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-reel" data-logos="resale" hidden>
+            <div class="pt-reel-track">
+              <ul>
+                <li><img src="/logos/ebay.svg" alt="" width="26" height="26"><span>eBay</span></li>
+                <li><img src="/logos/poshmark.png" alt="" width="26" height="26"><span>Poshmark</span></li>
+                <li><img src="/logos/depop.png" alt="" width="26" height="26"><span>Depop</span></li>
+                <li><img src="/logos/vinted.png" alt="" width="26" height="26"><span>Vinted</span></li>
+                <li><img src="/logos/whatnot.png" alt="" width="26" height="26"><span>Whatnot</span></li>
+                <li><img src="/logos/etsy.png" alt="" width="26" height="26"><span>Etsy</span></li>
+                <li><img src="/logos/mercari.png" alt="" width="26" height="26"><span>Mercari</span></li>
+                <li><img src="/logos/grailed.png" alt="" width="26" height="26"><span>Grailed</span></li>
+                <li><img src="/logos/tiktok.svg" alt="" width="26" height="26"><span>TikTok Shop</span></li>
+                <li><img src="/logos/bank.svg" alt="" width="26" height="26"><span>Your bank and cards</span></li>
+              </ul>
+              <ul aria-hidden="true">
+                <li><img src="/logos/ebay.svg" alt="" width="26" height="26"><span>eBay</span></li>
+                <li><img src="/logos/poshmark.png" alt="" width="26" height="26"><span>Poshmark</span></li>
+                <li><img src="/logos/depop.png" alt="" width="26" height="26"><span>Depop</span></li>
+                <li><img src="/logos/vinted.png" alt="" width="26" height="26"><span>Vinted</span></li>
+                <li><img src="/logos/whatnot.png" alt="" width="26" height="26"><span>Whatnot</span></li>
+                <li><img src="/logos/etsy.png" alt="" width="26" height="26"><span>Etsy</span></li>
+                <li><img src="/logos/mercari.png" alt="" width="26" height="26"><span>Mercari</span></li>
+                <li><img src="/logos/grailed.png" alt="" width="26" height="26"><span>Grailed</span></li>
+                <li><img src="/logos/tiktok.svg" alt="" width="26" height="26"><span>TikTok Shop</span></li>
+                <li><img src="/logos/bank.svg" alt="" width="26" height="26"><span>Your bank and cards</span></li>
+              </ul>
+            </div>
+          </div>
           <a class="pt-more" href="/connections" onclick="event.preventDefault();goTo('integrations')">See all connections &rarr;</a>
         </aside>
       </div>
@@ -1953,7 +2095,7 @@ function pageFromPath() {
 (function () {
   const start = pageFromPath();
   if (start !== 'home') { goTo(start, true); }
-  history.replaceState({ page: start }, '', window.location.pathname);
+  history.replaceState({ page: start }, '', window.location.pathname + window.location.search);
 })();
 
 function runReveals(container) {
@@ -2072,31 +2214,124 @@ runReveals(document.getElementById('page-home'));
 })();
 </script>
 <script id="pc-js">
+/* Pricing page: a "what kind of business do you run?" pop-up that blocks the page until a choice is made,
+   then shows that business type's header, table and Works-with logos.
+   - The choice is remembered for this visit only (sessionStorage), so a new visit asks again.
+   - Links with ?for=business|healthcare|reseller|rentals|all skip the pop-up (for ads, posts and emails).
+   - Holds no account data. */
 (function(){
   var root = document.getElementById('page-pricing');
-  if (!root) return;
-  var btns = [].slice.call(root.querySelectorAll('[data-for]'));
+  var dlg = document.getElementById('pc-modal');
+  if (!root || !dlg) return;
+  if (dlg.parentNode !== document.body) document.body.appendChild(dlg);
+  var canModal = typeof dlg.showModal === 'function';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var heroes = [].slice.call(root.querySelectorAll('[data-hero]'));
   var panels = [].slice.call(root.querySelectorAll('[data-panel]'));
   var lists = [].slice.call(root.querySelectorAll('[data-logos]'));
-  var logoFor = {all:'all', business:'biz', healthcare:'biz', rentals:'biz', reseller:'resale'};
-  function show(t, clicked){
-    if (!panels.some(function(p){ return p.getAttribute('data-panel') === t; })) t = 'all';
-    btns.forEach(function(b){ var on = b.getAttribute('data-for') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    panels.forEach(function(p){ p.hidden = p.getAttribute('data-panel') !== t; });
+  var opts = [].slice.call(dlg.querySelectorAll('[data-for]'));
+  var change = document.getElementById('pc-change');
+  var logoFor = {all: 'all', business: 'biz', healthcare: 'biz', rentals: 'biz', reseller: 'resale'};
+  var KEY = 'opal_pricing_for';
+  var current = null, closing = null;
+
+  function valid(t){ return !!t && panels.some(function(p){ return p.getAttribute('data-panel') === t; }); }
+  function remember(t){ try { sessionStorage.setItem(KEY, t); } catch (e) {} }
+  function lock(on){ document.documentElement.classList.toggle('pc-locked', on); }
+
+  function render(t){
+    current = t;
+    heroes.forEach(function(h){
+      var on = h.getAttribute('data-hero') === t;
+      h.hidden = true;
+      if (on) { void h.offsetWidth; h.hidden = false; }
+    });
+    panels.forEach(function(p){
+      var on = p.getAttribute('data-panel') === t;
+      p.hidden = !on;
+      p.classList.remove('show');
+      if (on) {
+        [].slice.call(p.querySelectorAll('tbody tr, .pc-coming li')).forEach(function(el, i){ el.style.setProperty('--r', Math.min(i, 24)); });
+        void p.offsetWidth;
+        p.classList.add('show');
+      }
+    });
     lists.forEach(function(l){ l.hidden = l.getAttribute('data-logos') !== logoFor[t]; });
-    try { localStorage.setItem('opal_pricing_for', t); } catch (e) {}
-    if (clicked) {
-      try { if (window.va) window.va('event', {name: 'Pricing choice', data: {type: t}}); } catch (e) {}
-      try { var u = new URL(location.href); if (t === 'all') u.searchParams.delete('for'); else u.searchParams.set('for', t); history.replaceState(history.state, '', u.pathname + u.search); } catch (e) {}
-      var lay = root.querySelector('.pt-layout');
-      if (lay && window.innerWidth < 900) lay.scrollIntoView({behavior: 'smooth', block: 'start'});
-    }
+    opts.forEach(function(b){ b.classList.toggle('picked', b.getAttribute('data-for') === t); });
+    if (change) change.hidden = false;
   }
-  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-for'), true); }); });
-  var q = null, saved = null;
-  try { q = new URLSearchParams(location.search).get('for'); } catch (e) {}
-  try { saved = localStorage.getItem('opal_pricing_for'); } catch (e) {}
-  show(q || saved || 'all', false);
+
+  function open(){
+    if (closing) { clearTimeout(closing); closing = null; dlg.classList.remove('closing'); }
+    if (dlg.open) return;
+    try { if (canModal) dlg.showModal(); else dlg.setAttribute('open', ''); } catch (e) { dlg.setAttribute('open', ''); }
+    lock(true);
+  }
+
+  function shut(){
+    closing = null;
+    dlg.classList.remove('closing');
+    if (dlg.open) { try { if (canModal) dlg.close(); else dlg.removeAttribute('open'); } catch (e) { dlg.removeAttribute('open'); } }
+    lock(false);
+  }
+
+  function close(immediate){
+    if (!dlg.open) { lock(false); return; }
+    if (immediate || reduce) { if (closing) clearTimeout(closing); shut(); return; }
+    if (closing) return;
+    dlg.classList.add('closing');
+    closing = setTimeout(shut, 320);
+  }
+
+  function choose(t){
+    if (!valid(t)) t = 'all';
+    remember(t);
+    try {
+      var u = new URL(location.href);
+      if (t === 'all') u.searchParams.delete('for'); else u.searchParams.set('for', t);
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    try { if (window.va) window.va('event', {name: 'Pricing choice', data: {type: t}}); } catch (e) {}
+    render(t);
+    close(false);
+    window.scrollTo(0, 0);
+  }
+
+  opts.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (closing) return;
+      var t = b.getAttribute('data-for');
+      if (reduce) { choose(t); return; }
+      b.classList.add('chosen');
+      setTimeout(function(){ b.classList.remove('chosen'); choose(t); }, 180);
+    });
+  });
+
+  // Escape keeps the current choice, or shows everything on a first visit.
+  dlg.addEventListener('cancel', function(e){ e.preventDefault(); choose(current || 'all'); });
+  // Clicking outside the card closes it only after a first choice has been made.
+  dlg.addEventListener('click', function(e){ if (e.target === dlg && current) close(false); });
+  if (change) change.addEventListener('click', open);
+
+  function onPage(page){
+    if (page !== 'pricing') { close(true); return; }
+    var q = null, saved = null;
+    try { q = new URLSearchParams(location.search).get('for'); } catch (e) {}
+    try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    if (valid(q)) { remember(q); render(q); close(true); }
+    else if (valid(saved)) { render(saved); close(true); }
+    else { open(); }
+  }
+
+  var orig = window.goTo;
+  if (typeof orig === 'function') {
+    window.goTo = function(page){
+      var r = orig.apply(this, arguments);
+      try { onPage(page); } catch (e) {}
+      return r;
+    };
+  }
+  onPage(root.classList.contains('active') ? 'pricing' : null);
 })();
 </script>
 </body>
