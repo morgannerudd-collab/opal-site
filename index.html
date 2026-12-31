@@ -716,16 +716,20 @@ footer{background:var(--midnight);padding:52px}
 .wio-mono{width:36px;height:36px;border-radius:8px;background:var(--air);border:1px solid var(--mist);display:inline-flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--sage);letter-spacing:.02em}
 </style>
 <style>
-/* ===== Pricing by what you run — 2026-12-31 ===== */
-.pr-tabs{justify-content:center;margin-top:22px}
-.pr-tabp{display:none;animation:wio-in .45s ease both}
-.pr-tabp.on{display:block}
-.pr-note{font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.7;text-align:center;max-width:640px;margin:26px auto 0}
-.pr-soon{max-width:640px;margin:52px auto 0;text-align:center;background:var(--air);border:1px solid var(--mist);border-radius:14px;padding:44px 40px}
-.pr-soon h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-height:1.2;color:var(--midnight);margin:10px 0 12px}
-.pr-soon h3 em{font-style:italic;color:var(--sage)}
-.pr-soon p{font-size:15px;font-weight:300;line-height:1.7;color:var(--text-secondary);margin:0 0 24px}
-@media (max-width:600px){.pr-tabs{justify-content:flex-start}.pr-soon{padding:32px 22px}.pr-soon h3{font-size:27px}}
+/* ===== Pricing table — 2026-12-31 ===== */
+.pt-wrap{max-width:860px;margin:0 auto;overflow-x:auto}
+.pt{width:100%;border-collapse:collapse;font-family:'DM Sans',sans-serif}
+.pt th{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:0 16px 14px;border-bottom:1px solid var(--midnight)}
+.pt td{font-size:14px;font-weight:300;color:var(--midnight);line-height:1.45;padding:15px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.pt th+th,.pt td+td{text-align:center;width:24%}
+.pt td+td{font-size:13px;font-weight:400;white-space:nowrap}
+.pt .yes{color:var(--sage)}
+.pt .pro{color:var(--midnight);font-weight:500}
+.pt .soon,.pt .no{color:var(--text-muted)}
+.pt-cta{text-align:center;margin-top:44px}
+.pt-note{font-size:14px;font-weight:300;color:var(--text-secondary);text-align:center;margin-top:18px}
+.pt-note a{color:var(--sage)}
+@media (max-width:600px){.pt th,.pt td{padding-left:8px;padding-right:8px}.pt td{font-size:13px}.pt td+td{white-space:normal;font-size:12px}}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1411,111 +1415,50 @@ footer{background:var(--midnight);padding:52px}
 <div class="page" id="page-pricing">
   <div class="page-header">
     <div class="ey">Pricing</div>
-    <h1>Priced by business,<br>not by <em>seat.</em></h1>
-    <p>You shouldn't pay more because your team grows. Each plan includes your first business, and every business after that is a simple add-on.</p>
+    <h1>What's <em>included.</em></h1>
+    <p>Every plan starts with a 14-day free trial. You'll see your monthly price during setup, based on what you run and the plan you pick.</p>
   </div>
   <section class="s-white">
     <div class="s-in">
-      <h2 class="s-h2" style="text-align:center;margin:0 auto">What do you <em>run?</em></h2>
-      <div class="wio-tabs pr-tabs" role="tablist" aria-label="What do you run?">
-        <button type="button" class="wio-tab on" role="tab" aria-selected="true">A business</button>
-        <button type="button" class="wio-tab" role="tab" aria-selected="false">A resale shop</button>
-        <button type="button" class="wio-tab" role="tab" aria-selected="false">A healthcare practice</button>
-        <button type="button" class="wio-tab" role="tab" aria-selected="false">Rental homes</button>
+      <div class="pt-wrap">
+        <table class="pt">
+          <thead>
+            <tr><th scope="col">What you get</th><th scope="col">Businesses</th><th scope="col">Resale shops</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pulse: your numbers, goals and what changed</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Ask Opal anything about your business</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Connections to your bank, accounting, payments and spreadsheets</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Financials: profit and loss, cash and expenses</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Goals and forecasts</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Scenario planning</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Your whole team, each person with the right access</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Market Insights: your market, competitors and trends</td><td class="pro">Included with Pro</td><td class="pro">Included with Pro</td></tr>
+            <tr><td>Sales, marketing, operations and reputation</td><td class="yes">Included</td><td class="no" aria-label="Not included">&mdash;</td></tr>
+            <tr><td>Opal Crew: AI agents that work for you</td><td class="soon">Coming soon with Pro</td><td class="no" aria-label="Not included">&mdash;</td></tr>
+            <tr><td>Cross-listing to eBay, Poshmark, Depop, Vinted and Whatnot</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Automatic delisting when an item sells</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Listings written from your photos</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Inventory, sales and profit after fees</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Scout: buy or pass while you source</td><td class="no" aria-label="Not included">&mdash;</td><td class="yes">Included</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="pr-tabp on" role="tabpanel">
-        <div class="pr-grid">
-          <div class="pr-c">
-            <div class="pr-tier">Starter</div>
-            <div class="pr-amt">$600</div>
-            <div class="pr-per">/ month · includes your first business</div>
-            <div class="pr-desc">Every insight about your own business, in one clear view.</div>
-            <ul class="pr-feats">
-              <li>Pulse: your numbers, goals and what changed</li>
-              <li>Financials, Sales, Marketing, Operations and Reputation</li>
-              <li>Ask Opal anything about your numbers</li>
-              <li>Bank, accounting, payments and spreadsheet connections</li>
-              <li>Each added business: $50 / month</li>
-            </ul>
-            <a href="https://app.myopal.io/register" class="btn-pr">Start free trial</a>
-          </div>
-          <div class="pr-c feat">
-            <div class="pr-tier">Pro</div>
-            <div class="pr-amt">$899</div>
-            <div class="pr-per">/ month · includes your first business</div>
-            <div class="pr-desc">Everything in Starter, plus how you stack up against your market.</div>
-            <ul class="pr-feats">
-              <li>Everything in Starter</li>
-              <li>Market Insights: how you compare with your market and competitors</li>
-              <li>Each added business: $125 / month</li>
-            </ul>
-            <a href="https://app.myopal.io/register" class="btn-pr">Start free trial</a>
-          </div>
-          <div class="pr-c">
-            <div class="pr-tier">Enterprise</div>
-            <div class="pr-amt" style="font-size:34px;padding-top:8px">Custom</div>
-            <div class="pr-per">for franchises, agencies &amp; portfolios</div>
-            <div class="pr-desc">For groups running many businesses, or partners offering Opal to their own clients.</div>
-            <ul class="pr-feats">
-              <li>Many businesses in one view</li>
-              <li>White-label options for partners</li>
-              <li>Hands-on setup with our team</li>
-            </ul>
-            <a href="mailto:morganne@myopal.io?subject=Let%27s%20talk%20about%20Opal" class="btn-pr">Talk to us</a>
-          </div>
-        </div>
-        <p class="pr-note">Every plan starts with a 14-day free trial. You add a card to start and you're not charged until the trial ends. Cancel before then and you pay nothing. Sign for a year and save 12%: Starter $528 and Pro $791.12 a month, with added businesses at $44 and $110.</p>
-        <div style="margin-top:44px;background:var(--air);border:1px solid var(--mist);border-radius:14px;padding:32px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
-          <div>
-            <div style="font-size:15px;font-weight:500;color:var(--midnight);margin-bottom:5px">Opal Crew is coming</div>
-            <div style="font-size:13px;font-weight:300;color:var(--text-secondary)">AI agents for Finance, Operations, Growth and Client Success, working across every business. Join the waitlist to hear first.</div>
-          </div>
-          <a href="mailto:morganne@myopal.io?subject=Join%20Opal%20Crew%20waitlist" class="btn-pr" style="width:auto;display:inline-block;padding:11px 24px;flex-shrink:0">Join the waitlist</a>
-        </div>
-      </div>
-
-      <div class="pr-tabp" role="tabpanel">
-        <div class="pr-soon">
-          <div class="ey">Opal for Resellers</div>
-          <h3>List, track and sell across your shops, <em>with your real profit in view.</em></h3>
-          <p>Reseller plans are opening soon. Want in early? Tell us about your shop.</p>
-          <a href="mailto:morganne@myopal.io?subject=Opal%20for%20Resellers" class="btn-hero-p">Talk to us</a>
-        </div>
-      </div>
-
-      <div class="pr-tabp" role="tabpanel">
-        <div class="pr-soon">
-          <div class="ey">Opal for Healthcare Practices</div>
-          <h3>Your practice's numbers, <em>finally in one place.</em></h3>
-          <p>We're opening Opal to practices a few at a time. Tell us about yours and we'll walk you through it.</p>
-          <a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20Practices" class="btn-hero-p">Talk to us</a>
-        </div>
-      </div>
-
-      <div class="pr-tabp" role="tabpanel">
-        <div class="pr-soon">
-          <div class="ey">Opal for Rentals</div>
-          <h3>Short-term and long-term rentals, <em>in one clear view.</em></h3>
-          <p>Opal for Rentals is on the way. Want to hear first? Leave us a note.</p>
-          <a href="mailto:morganne@myopal.io?subject=Opal%20for%20Rentals" class="btn-hero-p">Talk to us</a>
-        </div>
-      </div>
+      <div class="pt-cta"><a href="https://app.myopal.io/register" class="btn-hero-p">Start your 14-day free trial</a></div>
+      <p class="pt-note">Healthcare practices and rental homes are opening soon. <a href="mailto:morganne@myopal.io?subject=Opal">Talk to us</a>.</p>
     </div>
   </section>
   <section class="s-chalk">
     <div class="s-in">
       <div class="ey" style="text-align:center">Common questions</div>
-      <h2 class="s-h2" style="text-align:center;max-width:400px;margin:0 auto 40px">Everything you need<br>to <em>decide.</em></h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px;margin:0 auto">
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">Is there a free trial?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">Yes. 14 days free on Starter or Pro. You add a card to start, and you're not charged until the trial ends. Cancel before then and you pay nothing.</div></div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">What counts as a business?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">Any separate operation with its own data, team, or financials — a restaurant, a van fleet, a consulting practice.</div></div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">Can I switch plans?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">Yes. Move between Starter and Pro as your needs change.</div></div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">What about white-labeling?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">Yes, for partners who want to offer Opal under their own brand. Talk to us about Enterprise.</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px;margin:24px auto 0">
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">How much does Opal cost?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">It depends on what you run, the plan you pick and how many businesses you have. You'll see your exact monthly price during setup, before your trial starts.</div></div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">Is there a free trial?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">Yes, 14 days. You add a card to start and you're not charged until the trial ends. Cancel before then and you pay nothing.</div></div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">What counts as a business?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">Any separate operation with its own data, team or financials, like a restaurant, a van fleet or a consulting practice.</div></div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 24px"><div style="font-size:14px;font-weight:500;color:var(--midnight);margin-bottom:8px">Do you have plans for larger groups?</div><div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6">Yes. If you run many businesses or want to offer Opal under your own brand, <a href="mailto:morganne@myopal.io?subject=Opal%20for%20larger%20groups" style="color:var(--sage)">talk to us</a>.</div></div>
       </div>
     </div>
   </section>
-  <div class="cta-block"><h2 class="cta-h2">Try it free.<br><em>Scale as you grow.</em></h2><p class="cta-sub">14-day free trial. Cancel before it ends and pay nothing.</p><div style="display:flex;gap:12px;justify-content:center"><a href="https://app.myopal.io/register" class="btn-hero-p">Start free trial</a><a href="mailto:morganne@myopal.io?subject=Talk%20to%20sales" class="btn-hero-g">Talk to sales</a></div></div>
 </div>
 
 
@@ -1915,19 +1858,6 @@ runReveals(document.getElementById('page-home'));
       io.observe(el);
     });
   }
-})();
-</script>
-<script id="pr-tabs-js">
-(function(){
-  var root = document.getElementById('page-pricing');
-  if (!root) return;
-  var tabs = [].slice.call(root.querySelectorAll('.pr-tabs .wio-tab'));
-  var panes = [].slice.call(root.querySelectorAll('.pr-tabp'));
-  function pick(i){
-    tabs.forEach(function(b,k){ b.classList.toggle('on', k===i); b.setAttribute('aria-selected', k===i ? 'true' : 'false'); });
-    panes.forEach(function(p,k){ p.classList.toggle('on', k===i); });
-  }
-  tabs.forEach(function(b,i){ b.addEventListener('click', function(){ pick(i); }); });
 })();
 </script>
 </body>
