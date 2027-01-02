@@ -865,6 +865,34 @@ html.pc-locked,html.pc-locked body{overflow:hidden}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+
+<style id="dm-css">
+/* "See the demo" pop-up: reuses the pricing pop-up's .pc-modal and .pc-card look */
+[data-demo-show][hidden],[data-demo-hide][hidden]{display:none!important}
+button.btn-hero-p{font-family:inherit}
+.page-header p.dm-under{font-size:13px;font-weight:300;color:var(--text-muted);line-height:1.6;max-width:470px;margin:16px auto 0}
+.dm-card{position:relative;max-width:480px;text-align:left;padding:40px 36px 28px}
+.dm-card h2{text-align:left;margin:0 40px 10px 0}
+.dm-step>p{font-size:15px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin:0 0 20px}
+.dm-step>p b{font-weight:500;color:var(--midnight);word-break:break-all}
+.dm-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--white);font:300 22px/1 'DM Sans',sans-serif;color:var(--text-secondary);cursor:pointer}
+.dm-x:hover,.dm-x:focus-visible{color:var(--midnight);border-color:var(--midnight);outline:none}
+.dm-form{display:flex;flex-direction:column;gap:14px}
+.dm-f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--midnight)}
+.dm-f input,.dm-f select{width:100%;box-sizing:border-box;font:400 15px 'DM Sans',sans-serif;color:var(--midnight);background:var(--white);border:1px solid var(--border);border-radius:8px;padding:11px 12px}
+.dm-f input:focus,.dm-f select:focus{outline:2px solid var(--green-action);outline-offset:1px;border-color:var(--green-action)}
+.dm-f [aria-invalid="true"]{border-color:#8a5a2b}
+.dm-code{letter-spacing:.3em;font-size:20px!important;text-align:center}
+.dm-err{margin:0;font-size:13px;line-height:1.5;color:#8a5a2b;background:rgba(196,137,74,.14);border-radius:8px;padding:9px 12px}
+.dm-go{width:100%;text-align:center;margin-top:2px}
+.dm-go[disabled]{opacity:.6;cursor:wait}
+.dm-small{margin:0;font-size:12px;color:var(--text-muted);line-height:1.55}
+.dm-small a{color:var(--green-action)}
+.dm-links{margin:0;font-size:13px;color:var(--text-muted);text-align:center}
+.dm-link{background:none;border:0;padding:0;font:inherit;color:var(--green-action);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dm-card p.dm-preview{margin:18px 0 0;font-size:12px;line-height:1.5;color:var(--text-secondary);background:var(--air);border:1px dashed var(--mist);border-radius:8px;padding:9px 12px}
+@media(max-width:480px){.dm-card{padding:32px 18px 20px}}
+</style>
 </head>
 <body>
 
@@ -1081,9 +1109,9 @@ html.pc-locked,html.pc-locked body{overflow:hidden}
 
 <div class="page" id="page-property-rentals"><div class="page-header"><div class="ey">Opal for Property Rentals · Coming soon</div><h1>Your rental homes,<br><em>in one place.</em></h1><p>For owners who run their own short-term and long-term homes. Opal does the work in a click, and never asks you to copy and paste between sites.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Property%20Rentals%20list" class="btn-hero-p">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Property%20Rentals" class="btn-hero-g">Talk to us</a></div></div><section class="s-white"><div class="s-in"><div class="two-col reveal"><div><div class="ey">Run the homes</div><h2 class="s-h2">Every home,<br><em>side by side.</em></h2><p class="s-sub" style="margin-bottom:20px">Short-term and long-term homes in one place, whichever way you rent them.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>One calendar for all your homes</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Guest messages sent on a schedule you set</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Listing descriptions written to be found on Google</li></ul></div><div><div class="ey">Know your costs</div><h2 class="s-h2">Every cost,<br><em>home by home.</em></h2><p class="s-sub" style="margin-bottom:20px">Snap a receipt, pick the home, and the cost is filed.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Your bank, reading only the accounts you choose</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Costs by home, from your bank and your receipts</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Your Pulse every Monday, by email or in a Slack channel (early access)</li></ul></div></div></div></section><section class="s-white" style="padding-top:0"><div class="s-in"><div class="reveal" style="max-width:640px"><div class="ey">Market your homes<span style="display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a5a2b;background:rgba(196,137,74,.14);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle">Coming soon</span></div><h2 class="s-h2">Pick your photos.<br><em>Opal makes the post.</em></h2><p class="s-sub" style="margin-bottom:20px">Pick your photos and videos, and Opal makes the post and puts it on your Facebook Page in one click.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Airbnb and Vrbo: coming soon</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Your own booking site, with card payments: coming soon</li></ul></div></div></section><div class="cta-block"><h2 class="cta-h2">Be first<br><em>when it opens.</em></h2><p class="cta-sub">Join the list and we’ll tell you the day it opens.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Property%20Rentals%20list" class="btn-hero-p">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Property%20Rentals" class="btn-hero-g">Talk to us</a></div><p class="cta-note">Coming soon.</p></div></div>
 
-<div class="page" id="page-healthcare"><div class="page-header"><div class="ey">Opal for Healthcare Practices · Coming soon</div><h1>The business side of your practice,<br><em>made clear.</em></h1><p>Drop in your practice’s reports, and Opal shows where your money is getting stuck.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20list" class="btn-hero-p">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare" class="btn-hero-g">Talk to us</a></div></div><section class="s-white"><div class="s-in"><div class="two-col reveal"><div><div class="ey">What’s coming</div><h2 class="s-h2">From the first visit<br><em>to the payment.</em></h2><p class="s-sub" style="margin-bottom:20px">See how the practice is really doing, in plain words.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>New patients, visits, collections and payers, in one view</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Where money gets stuck between the visit and the payment</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Your Pulse every Monday, for the people who run the practice</li></ul></div><div><div class="ey">Works beside your systems</div><h2 class="s-h2">Keep the tools<br><em>you already use.</em></h2><p class="s-sub" style="margin-bottom:20px">Opal reads the reports your practice system already makes. It works beside your patient records system, not instead of it.</p></div></div></div></section><div class="cta-block"><h2 class="cta-h2">Be first<br><em>when it opens.</em></h2><p class="cta-sub">Join the list and we’ll tell you the day it opens.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20list" class="btn-hero-p">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare" class="btn-hero-g">Talk to us</a></div><p class="cta-note">Coming soon.</p></div></div>
+<div class="page" id="page-healthcare"><div class="page-header"><div class="ey">Opal for Healthcare Practices · Coming soon</div><h1>The business side of your practice,<br><em>made clear.</em></h1><p>Drop in your practice’s reports, and Opal shows where your money is getting stuck.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn-hero-p" data-demo-open="healthcare" data-demo-show="healthcare" hidden>See the demo</button><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20list" class="btn-hero-p" data-demo-swap="healthcare">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare" class="btn-hero-g" data-demo-hide="healthcare">Talk to us</a></div><p class="dm-under" data-demo-show="healthcare" hidden>Look around two made-up therapy practices. See visits, collections, denials and unpaid claims by location and provider.</p></div><section class="s-white"><div class="s-in"><div class="two-col reveal"><div><div class="ey">What’s coming</div><h2 class="s-h2">From the first visit<br><em>to the payment.</em></h2><p class="s-sub" style="margin-bottom:20px">See how the practice is really doing, in plain words.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>New patients, visits, collections and payers, in one view</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Where money gets stuck between the visit and the payment</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Your Pulse every Monday, for the people who run the practice</li></ul></div><div><div class="ey">Works beside your systems</div><h2 class="s-h2">Keep the tools<br><em>you already use.</em></h2><p class="s-sub" style="margin-bottom:20px">Opal reads the reports your practice system already makes. It works beside your patient records system, not instead of it.</p></div></div></div></section><div class="cta-block"><h2 class="cta-h2">Be first<br><em>when it opens.</em></h2><p class="cta-sub">Join the list and we’ll tell you the day it opens.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare%20list" class="btn-hero-p">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Healthcare" class="btn-hero-g">Talk to us</a></div><p class="cta-note">Coming soon.</p></div></div>
 
-<div class="page" id="page-education"><div class="page-header"><div class="ey">Opal for Education · Coming soon</div><h1>Less paperwork,<br><em>more teaching.</em></h1><p>Pick a student, and Opal drafts the parent update in one click, ready for you to review.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Education%20list" class="btn-hero-p">Join the list</a></div></div><section class="s-white"><div class="s-in"><div class="two-col reveal"><div><div class="ey">What’s coming</div><h2 class="s-h2">Your notes,<br><em>turned into the work.</em></h2><p class="s-sub" style="margin-bottom:20px">Opal drafts the writing that takes your evenings, and you check it before it goes anywhere.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Parent updates drafted in one click</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Lesson plans, worksheets and summaries from the notes you already keep</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>You review everything before it’s sent</li></ul></div><div><div class="ey">Planned to the standards</div><h2 class="s-h2">Your year,<br><em>mapped out.</em></h2><p class="s-sub" style="margin-bottom:20px">Opal plans your year around California’s learning standards, and makes activities and worksheets that match the plan.</p></div></div></div></section><div class="cta-block"><h2 class="cta-h2">Be first<br><em>when it opens.</em></h2><p class="cta-sub">Join the list and we’ll tell you the day it opens.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Education%20list" class="btn-hero-p">Join the list</a></div><p class="cta-note">Coming soon.</p></div></div>
+<div class="page" id="page-education"><div class="page-header"><div class="ey">Opal for Education · Coming soon</div><h1>Less paperwork,<br><em>more teaching.</em></h1><p>Pick a student, and Opal drafts the parent update in one click, ready for you to review.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn-hero-p" data-demo-open="education" data-demo-show="education" hidden>See the demo</button><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Education%20list" class="btn-hero-p" data-demo-swap="education">Join the list</a></div><p class="dm-under" data-demo-show="education" hidden>Look around a made-up third-grade class. See the year plan, which skills each student still needs, and a weekly letter home.</p></div><section class="s-white"><div class="s-in"><div class="two-col reveal"><div><div class="ey">What’s coming</div><h2 class="s-h2">Your notes,<br><em>turned into the work.</em></h2><p class="s-sub" style="margin-bottom:20px">Opal drafts the writing that takes your evenings, and you check it before it goes anywhere.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Parent updates drafted in one click</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Lesson plans, worksheets and summaries from the notes you already keep</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>You review everything before it’s sent</li></ul></div><div><div class="ey">Planned to the standards</div><h2 class="s-h2">Your year,<br><em>mapped out.</em></h2><p class="s-sub" style="margin-bottom:20px">Opal plans your year around California’s learning standards, and makes activities and worksheets that match the plan.</p></div></div></div></section><div class="cta-block"><h2 class="cta-h2">Be first<br><em>when it opens.</em></h2><p class="cta-sub"><span data-demo-hide="education">Join the list and we’ll tell you the day it opens.</span><span data-demo-show="education" hidden>See the demo, or join the list and we’ll tell you the day it opens.</span></p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn-hero-p" data-demo-open="education" data-demo-show="education" hidden>See the demo</button><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Education%20list" class="btn-hero-p" data-demo-swap="education">Join the list</a></div><p class="cta-note">Coming soon.</p></div></div>
 
 <div class="page" id="page-fleet-rentals"><div class="page-header"><div class="ey">Opal for Fleet Rentals · Coming soon</div><h1>Your rental fleet,<br><em>in one place.</em></h1><p>For businesses that rent out vans, RVs, cars and equipment.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Fleet%20Rentals%20list" class="btn-hero-p">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Fleet%20Rentals" class="btn-hero-g">Talk to us</a></div></div><section class="s-white"><div class="s-in"><div class="two-col reveal"><div><div class="ey">What’s coming</div><h2 class="s-h2">Bookings, upkeep<br><em>and profit.</em></h2><p class="s-sub" style="margin-bottom:20px">See how each vehicle is really doing, in plain words.</p><ul style="list-style:none;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>How often each vehicle is booked</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Maintenance due, and what upkeep costs</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Trips and mileage</li><li style="display:flex;gap:10px;font-size:14px;font-weight:300;color:var(--text-secondary)"><span style="color:var(--green-action);flex-shrink:0">—</span>Revenue and costs for each vehicle</li></ul></div><div><div class="ey">Its own version</div><h2 class="s-h2">Built for vehicles,<br><em>not homes.</em></h2><p class="s-sub" style="margin-bottom:20px">Opal for Fleet Rentals is made for vehicles, separate from Opal for Property Rentals.</p></div></div></div></section><div class="cta-block"><h2 class="cta-h2">Be first<br><em>when it opens.</em></h2><p class="cta-sub">Join the list and we’ll tell you the day it opens.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Fleet%20Rentals%20list" class="btn-hero-p">Join the list</a><a href="mailto:morganne@myopal.io?subject=Opal%20for%20Fleet%20Rentals" class="btn-hero-g">Talk to us</a></div><p class="cta-note">Coming soon.</p></div></div>
 
@@ -2020,6 +2048,170 @@ runReveals(document.getElementById('page-home'));
     };
   }
   onPage(root.classList.contains('active') ? 'pricing' : null);
+})();
+</script>
+
+<dialog class="pc-modal dm-modal" id="dm-modal" aria-labelledby="dm-h">
+  <div class="pc-card dm-card" tabindex="-1">
+    <button type="button" class="dm-x" data-dm-close aria-label="Close">&times;</button>
+    <div class="dm-step" data-step="form">
+      <h2 id="dm-h">See Opal <em>for yourself</em></h2>
+      <p><span data-dm-for>For teachers and school staff. </span>Tell us who you are, and we&rsquo;ll email you a code that opens the demo.</p>
+      <form class="dm-form" data-dm-form novalidate>
+        <label class="dm-f"><span>Your name</span><input name="name" autocomplete="name" maxlength="120" required></label>
+        <label class="dm-f"><span>Work email</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required></label>
+        <label class="dm-f"><span data-dm-org>School name</span><input name="org" autocomplete="organization" maxlength="160" required></label>
+        <label class="dm-f"><span>Your role</span><select name="role" required></select></label>
+        <p class="dm-err" role="alert" hidden></p>
+        <p class="dm-small">We use these details to confirm your email, open the demo, and contact you about <span data-dm-name>Opal for Educators</span>. You can unsubscribe at any time. <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>
+        <button type="submit" class="btn-hero-p dm-go">Email me a code</button>
+      </form>
+    </div>
+    <div class="dm-step" data-step="code" hidden>
+      <h2>Check your <em>email</em></h2>
+      <p>We sent a code to <b data-dm-email></b>. Type it here to open the demo.</p>
+      <form class="dm-form" data-dm-codeform novalidate>
+        <label class="dm-f"><span>Code</span><input class="dm-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
+        <p class="dm-err" role="alert" hidden></p>
+        <button type="submit" class="btn-hero-p dm-go">Open the demo</button>
+        <p class="dm-links"><button type="button" class="dm-link" data-dm-resend>Send a new code</button> &middot; <button type="button" class="dm-link" data-dm-back>Use a different email</button></p>
+      </form>
+    </div>
+    <p class="dm-preview" data-dm-preview hidden></p>
+  </div>
+</dialog>
+
+<script id="dm-js">
+/* "See the demo" on the healthcare and education pages (Morganne, 2 Jan): a short form, then a code emailed to that
+   address opens the demo. It opens the demo only, never an Opal account. The code and the demo come from the app
+   (the Product Director's visitor way in). Holds no account data; nothing is saved in the browser. */
+(function(){
+  // The app's address for the demo code, from the Product Director (planned for the test site on 8 Jan).
+  // Empty means preview: nothing is sent anywhere.
+  var DEMO_API = '';
+  // Which pages show "See the demo". Each goes on once that demo's date is confirmed and it has passed QA.
+  var DEMO_OPEN = { education: true, healthcare: true };
+  var COPY = {
+    // "for" and the line above the button follow Legal's Consent Map item 24 (2 Jan): no marketing box is needed
+    // for visitors in the United States, because the line says plainly that Opal will be in touch.
+    education: { org: 'School name', name: 'Opal for Educators', for: 'For teachers and school staff. ',
+                 roles: ['Teacher', 'Principal or school leader', 'District staff', 'Other'] },
+    healthcare: { org: 'Practice name', name: 'Opal for Healthcare Practices', for: '',
+                  roles: ['Owner', 'Practice manager', 'Billing', 'Clinician', 'Other'] }
+  };
+  var MSG = {
+    fill: 'Please fill in each box.',
+    email: 'Please check the email address.',
+    badCode: 'That code didn’t work. Check the newest email from us, or send a new code.',
+    tooMany: 'You’ve asked for several codes. Please wait a little while, then try again.',
+    failed: 'Something went wrong. Please try again.'
+  };
+
+  // Show the buttons for the pages that are open. Off, a page stays exactly as it was.
+  Object.keys(DEMO_OPEN).forEach(function(who){
+    if (!DEMO_OPEN[who]) return;
+    [].forEach.call(document.querySelectorAll('[data-demo-show="' + who + '"]'), function(el){ el.hidden = false; });
+    [].forEach.call(document.querySelectorAll('[data-demo-hide="' + who + '"]'), function(el){ el.hidden = true; });
+    [].forEach.call(document.querySelectorAll('[data-demo-swap="' + who + '"]'), function(el){ el.classList.replace('btn-hero-p', 'btn-hero-g'); });
+  });
+
+  var dlg = document.getElementById('dm-modal');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var form = dlg.querySelector('[data-dm-form]'), codeForm = dlg.querySelector('[data-dm-codeform]');
+  var steps = { form: dlg.querySelector('[data-step="form"]'), code: dlg.querySelector('[data-step="code"]') };
+  var note = dlg.querySelector('[data-dm-preview]');
+  var preview = !DEMO_API, who = null, opener = null, sent = null, asks = 0;
+
+  function err(f, text){ var e = f.querySelector('.dm-err'); e.textContent = text || ''; e.hidden = !text; }
+  function step(name){
+    steps.form.hidden = name !== 'form'; steps.code.hidden = name !== 'code';
+    var first = steps[name].querySelector('input'); if (first) setTimeout(function(){ first.focus(); }, 30);
+    if (preview) { note.hidden = false; note.textContent = name === 'form'
+      ? 'Preview only: no email is sent from this page yet.'
+      : 'Preview only: no email was sent. Type 123456 to see the next step.'; }
+  }
+  function open(kind, btn){
+    who = kind; opener = btn; var c = COPY[kind];
+    dlg.querySelector('[data-dm-org]').textContent = c.org;
+    dlg.querySelector('[data-dm-name]').textContent = c.name;
+    var forLine = dlg.querySelector('[data-dm-for]'); forLine.textContent = c.for; forLine.hidden = !c.for;
+    var sel = form.elements.role, keep = sel.value;
+    sel.innerHTML = '<option value="">Choose one</option>' + c.roles.map(function(r){ return '<option>' + r + '</option>'; }).join('');
+    if (c.roles.indexOf(keep) > -1) sel.value = keep;
+    err(form); err(codeForm); codeForm.elements.code.value = '';
+    dlg.showModal(); document.documentElement.classList.add('pc-locked');
+    step('form');
+  }
+  function close(){
+    if (!dlg.open) return;
+    dlg.close(); document.documentElement.classList.remove('pc-locked');
+    if (opener) opener.focus();
+  }
+  function post(path, body){
+    return fetch(DEMO_API.replace(/\/$/, '') + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body) }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.status = r.status; return j; }); });
+  }
+  function busy(f, on){ var b = f.querySelector('.dm-go'); b.disabled = on; }
+
+  function askForCode(f){
+    if (preview) { asks += 1; return Promise.resolve({ status: asks > 3 ? 429 : 200 }); }
+    return post('/code', sent);
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-demo-open]');
+    if (b) { e.preventDefault(); open(b.getAttribute('data-demo-open'), b); }
+  });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg || e.target.closest('[data-dm-close]')) close(); });
+  dlg.addEventListener('cancel', function(e){ e.preventDefault(); close(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var el = form.elements, missing = false;
+    ['name', 'email', 'org', 'role'].forEach(function(n){
+      var empty = !String(el[n].value).trim(); el[n].setAttribute('aria-invalid', String(empty)); missing = missing || empty;
+    });
+    if (missing) return err(form, MSG.fill);
+    var email = el.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { el.email.setAttribute('aria-invalid', 'true'); return err(form, MSG.email); }
+    sent = { profile: who, name: el.name.value.trim(), email: email, org: el.org.value.trim(), role: el.role.value };
+    err(form); busy(form, true);
+    askForCode(form).then(function(r){
+      busy(form, false);
+      if (r.status === 429) return err(form, MSG.tooMany);
+      if (r.status >= 300) return err(form, MSG.failed);
+      dlg.querySelector('[data-dm-email]').textContent = email; step('code');
+    }, function(){ busy(form, false); err(form, MSG.failed); });
+  });
+
+  codeForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var code = codeForm.elements.code.value.replace(/\s+/g, '');
+    if (!/^[0-9]{4,8}$/.test(code)) return err(codeForm, MSG.badCode);
+    err(codeForm); busy(codeForm, true);
+    if (preview) {
+      busy(codeForm, false);
+      if (code !== '123456') return err(codeForm, MSG.badCode);
+      note.textContent = 'Preview only: in the live version, this opens the demo.';
+      return;
+    }
+    post('/open', { profile: who, email: sent.email, code: code }).then(function(r){
+      busy(codeForm, false);
+      if (r.status === 429) return err(codeForm, MSG.tooMany);
+      if (r.status >= 300 || !r.url) return err(codeForm, r.status >= 500 ? MSG.failed : MSG.badCode);
+      window.location.href = r.url;
+    }, function(){ busy(codeForm, false); err(codeForm, MSG.failed); });
+  });
+
+  dlg.querySelector('[data-dm-resend]').addEventListener('click', function(){
+    err(codeForm);
+    askForCode(codeForm).then(function(r){
+      if (r.status === 429) return err(codeForm, MSG.tooMany);
+      if (r.status >= 300) return err(codeForm, MSG.failed);
+      codeForm.elements.code.value = ''; codeForm.elements.code.focus();
+    }, function(){ err(codeForm, MSG.failed); });
+  });
+  dlg.querySelector('[data-dm-back]').addEventListener('click', function(){ step('form'); form.elements.email.select(); });
 })();
 </script>
 </body>
