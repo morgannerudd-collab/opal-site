@@ -3,6 +3,7 @@
     { "source": "/storefront/:path*", "destination": "https://app.myopal.io/storefront/:path*" },
     { "source": "/api/shop/:path*", "destination": "https://app.myopal.io/api/shop/:path*" },
     { "source": "/_next/:path*", "destination": "https://app.myopal.io/_next/:path*" },
+    { "source": "/help", "destination": "https://app.myopal.io/help" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
