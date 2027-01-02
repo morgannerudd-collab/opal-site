@@ -61,7 +61,7 @@ footer{background:var(--midnight);color:#9FB2AA;padding:32px 52px;font-size:13px
   <a href="/" class="nav-back">← Back to home</a>
 </nav>
 
-<!-- DRAFT change (branch legal/next-version): adds "Records of what you agreed to" under What We Retain, and rewrites the Meta section to cover Facebook Pages and Instagram publishing and deleting Facebook and Instagram data without closing the Opal account (31 Dec 2026). Before publishing, the Product Director confirms that disconnecting Facebook or Instagram on the Connections page really deletes the Meta access token at the connection provider. Confirmed for Facebook on 31 Dec 2026, checked in the app code (6cb582d): Disconnect on the Marketing page and Disconnect on the Connections page both delete it, and both record that the agreement was withdrawn. Instagram is not connected yet; check it again when it is. Still to confirm before publishing: who reads info@myopal.io for the "Facebook data deletion" emails this page asks for. Not published. Remove this comment when publishing. -->
+<!-- DRAFT change (branch legal/next-version): adds "Records of what you agreed to" under What We Retain, and rewrites the Meta section to cover Facebook Pages and Instagram publishing and deleting Facebook and Instagram data without closing the Opal account (31 Dec 2026). Before publishing, the Product Director confirms that disconnecting Facebook or Instagram on the Connections page really deletes the Meta access token at the connection provider. Confirmed for Facebook on 31 Dec 2026, checked in the app code (6cb582d): Disconnect on the Marketing page and Disconnect on the Connections page both delete it, and both record that the agreement was withdrawn. Instagram is not connected yet; check it again when it is. Changed 2 Jan 2027: Instagram joins the one Facebook connection (Rentals chat, shared log, 2 Jan 2027), so the steps say disconnecting Facebook also disconnects Instagram; confirm that against the build before publishing. Still to confirm before publishing: who reads info@myopal.io for the "Facebook data deletion" emails this page asks for. Not published. Remove this comment when publishing. -->
 <main class="legal-page">
   <div class="legal-eyebrow">Legal</div>
   <h1>Data Deletion Request</h1>
@@ -138,7 +138,7 @@ footer{background:var(--midnight);color:#9FB2AA;padding:32px 52px;font-size:13px
   <p>If you connected a Facebook Page, an Instagram professional account, Facebook Login or Meta's advertising tools to Opal, you can have the information Opal received from Meta deleted in either of these ways.</p>
   <h3>Delete only your Facebook and Instagram information</h3>
   <ol>
-    <li>Sign in at <a href="https://app.myopal.io">app.myopal.io</a>, open <strong>Connections</strong> and disconnect Facebook or Instagram. Opal stops publishing and reading at once, and your Meta access token is deleted.</li>
+    <li>Sign in at <a href="https://app.myopal.io">app.myopal.io</a>, open <strong>Connections</strong> and disconnect Facebook, which also disconnects Instagram. Opal stops publishing and reading at once, and your Meta access token is deleted.</li>
     <li>Email <a href="mailto:info@myopal.io?subject=Facebook%20data%20deletion">info@myopal.io</a> with the subject line "Facebook data deletion", from the email address on your Opal account. You do not need to close your Opal account.</li>
   </ol>
   <p>We confirm within 5 business days and delete the information Opal received from Facebook and Instagram for your account within 30 days. If you cannot sign in, the email alone is enough.</p>
@@ -150,7 +150,7 @@ footer{background:var(--midnight);color:#9FB2AA;padding:32px 52px;font-size:13px
     <li>Delete the information Opal received from Meta for your account (for example the names of your Pages and accounts, the record of what Opal published for you, and any ad or post figures brought in)</li>
   </ul>
   <h3>What stays on Facebook and Instagram</h3>
-  <p>Posts that were published to your Page or Instagram account stay there until you delete them on Facebook or Instagram. To remove Opal's access from Meta's side, visit <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank">Facebook Settings → Business Integrations</a> and remove Opal from the list. To delete data held by Meta about you, contact Meta directly through their privacy controls.</p>
+  <p>Posts that were published to your Page or Instagram account stay there until you delete them on Facebook or Instagram. Disconnecting or deleting your Opal account does not remove them. To remove Opal's access from Meta's side, visit <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank">Facebook Settings → Business Integrations</a> and remove Opal from the list. To delete data held by Meta about you, contact Meta directly through their privacy controls.</p>
 
   <h2 id="dd-permanence">Deletion Is Permanent</h2>
   <div class="legal-highlight">
