@@ -2022,5 +2022,30 @@ runReveals(document.getElementById('page-home'));
   onPage(root.classList.contains('active') ? 'pricing' : null);
 })();
 </script>
+
+<!-- Preview only (branch marketing/buttons-compare): compare the main button colour. Never merged. -->
+<style id="cmp-css">
+#cmp-switch{position:fixed;left:14px;bottom:14px;z-index:900;display:flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:5px 5px 5px 14px;box-shadow:0 10px 28px rgba(20,28,32,.14);font:500 12px 'DM Sans',sans-serif;color:var(--midnight)}
+#cmp-switch button{border:1px solid var(--border);background:var(--chalk);border-radius:999px;padding:7px 12px;font:inherit;color:var(--midnight);cursor:pointer}
+#cmp-switch button[aria-pressed="true"]{background:var(--midnight);border-color:var(--midnight);color:var(--white)}
+#cmp-switch button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+html.cmp-dark .btn-solid,html.cmp-dark .btn-hero-p,html.cmp-dark .wio-bp{background:var(--midnight)!important;border-color:var(--midnight)!important;color:var(--chalk)!important}
+@media(max-width:420px){#cmp-switch{left:8px;right:8px;bottom:8px;justify-content:space-between}}
+</style>
+<div id="cmp-switch" role="group" aria-label="Preview: compare the main button colour">
+  <span>Main buttons</span>
+  <button type="button" data-c="green" aria-pressed="true"><i style="background:#3B735D"></i>Green (new)</button>
+  <button type="button" data-c="dark" aria-pressed="false"><i style="background:#141C20"></i>Dark (today)</button>
+</div>
+<script id="cmp-js">
+(function(){
+  var h = document.documentElement, s = document.getElementById('cmp-switch');
+  function set(c){
+    h.classList.toggle('cmp-dark', c === 'dark');
+    [].forEach.call(s.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-c') === c)); });
+  }
+  s.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) set(b.getAttribute('data-c')); });
+})();
+</script>
 </body>
 </html>
